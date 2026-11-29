@@ -1,18 +1,8 @@
-﻿using BankingManagesandServicesApp.Controls;
+using BankingManagesandServicesApp.Controls;
 using BankingManagesandServicesApp.DBConnectandManages;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace BankingManagesandServicesApp.GUIs
 {
@@ -21,20 +11,23 @@ namespace BankingManagesandServicesApp.GUIs
     /// </summary>
     public partial class AccountBankSearchGUI : Window
     {
-        AccountBankingControl abc;
+        private readonly AccountBankingControl abc;
         public List<AccountBank> SearchResults { get; private set; } = new List<AccountBank>();
         public bool IsSearchConfirmed { get; private set; } = false;
         private readonly AccountBankingManageOverviewGUI? _ownerOverview;
+
         public AccountBankSearchGUI(AccountBankingManageOverviewGUI? ownerOverview = null)
         {
             InitializeComponent();
             abc = new AccountBankingControl();
             _ownerOverview = ownerOverview;
         }
+
         public void showABSearchG()
         {
             base.Show();
         }
+
         private void SukienTimKiem(object sender, RoutedEventArgs e)
         {
             string selectedType = CboSearchType.SelectedItem is ComboBoxItem item
@@ -50,33 +43,40 @@ namespace BankingManagesandServicesApp.GUIs
                 out List<AccountBank> results
             );
 
-            if(isValid==1)
+            if (isValid == 1)
             {
-                MessageBox.Show("Tài khoản đã nhập không đúng định dạng", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Thông tin tìm kiếm không đúng định dạng.\nLưu ý: Mã TK gồm 13 số, CCCD gồm 12 số, số dư tối thiểu >= 50,000 và tối đa > 50,000.", "Lỗi định dạng", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            else if(isValid==3)
+            else if (isValid == 3)
             {
-                MessageBox.Show("Tài khoản cần tìm không tồn tại", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Không tìm thấy tài khoản nào phù hợp với điều kiện đã nhập.", "Không có kết quả", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
-            else if(isValid==4)
+            else if (isValid == 4)
             {
                 SearchResults = results;
                 IsSearchConfirmed = true;
                 if (_ownerOverview != null)
                 {
-                    _ownerOverview.AccountDataGrid.ItemsSource = results;
+                    _ownerOverview.ApplySearchResults(results);
                 }
-                MessageBox.Show("Đã tìm thấy", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show($"Đã tìm thấy {results.Count} tài khoản phù hợp.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
+
         private void SukienLamMoi(object sender, RoutedEventArgs e)
         {
             TxtSearchId.Text = "";
             TxtSearchCCCD.Text = "";
             TxtMinMoney.Text = "";
             TxtMaxMoney.Text = "";
+            CboSearchType.SelectedIndex = 0;
+        }
+
+        private void SukienDong(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }

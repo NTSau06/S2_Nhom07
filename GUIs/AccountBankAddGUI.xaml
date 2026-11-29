@@ -1,37 +1,286 @@
-﻿<Window x:Class="BankingManagesandServicesApp.GUIs.AccountBankAddGUI"
+<Window x:Class="BankingManagesandServicesApp.GUIs.AccountBankAddGUI"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BankingManagesandServicesApp.GUIs"
         mc:Ignorable="d"
-        Title="AccountBankAddGUI" Height="450" Width="800">
+        Title="Thêm Tài Khoản Ngân Hàng"
+        Width="780"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{StaticResource ModernWindowStyle}">
+
     <Grid>
-        <Label Content="CCCD:" HorizontalAlignment="Left" Height="30" Margin="110,88,0,0" VerticalAlignment="Top" Width="46" RenderTransformOrigin="1.052,0.508"/>
-        <Label Content="Họ và Tên:" HorizontalAlignment="Left" Height="30" Margin="88,151,0,0" VerticalAlignment="Top" Width="68" RenderTransformOrigin="-0.132,0.768"/>
-        <TextBox x:Name="FullNameText" HorizontalAlignment="Left" Height="30" Margin="174,151,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="153"/>
-        <Label Content="Giới tính:" HorizontalAlignment="Left" Height="24" Margin="88,211,0,0" VerticalAlignment="Top" Width="68"/>
-        <ComboBox x:Name="GenderText" HorizontalAlignment="Left" Height="24" Margin="174,213,0,0" VerticalAlignment="Top" Width="153" SelectedIndex="0">
-            <ComboBoxItem Content="Nam" />
-            <ComboBoxItem Content="Nữ" />
-        </ComboBox>
-        <Label Content="Số điện thoại:" HorizontalAlignment="Left" Height="30" Margin="448,151,0,0" VerticalAlignment="Top" Width="109"/>
-        <TextBox x:Name="PhoneText" HorizontalAlignment="Left" Height="30" Margin="557,151,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="153"/>
-        <Label Content="Loại tài khoản:" HorizontalAlignment="Left" Height="26" Margin="448,271,0,0" VerticalAlignment="Top" Width="92"/>
-        <ComboBox x:Name="TypeText" HorizontalAlignment="Left" Height="26" Margin="557,271,0,0" VerticalAlignment="Top" Width="153" SelectedIndex="0">
-            <ComboBoxItem Content="Tài khoản thanh toán" />
-            <ComboBoxItem Content="Tài khoản tiết kiệm" />
-            <ComboBoxItem Content="Tài khoản vay" />
-        </ComboBox>
-        <Label Content="Ngày sinh:" HorizontalAlignment="Left" Height="30" Margin="465,88,0,0" VerticalAlignment="Top" Width="92"/>
-        <TextBox x:Name="BirthdayText" HorizontalAlignment="Left" Height="30" Margin="557,88,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="153"/>
-        <Label Content="Mục Thêm Tài Khoản" HorizontalAlignment="Center" Height="34" Margin="0,28,0,0" VerticalAlignment="Top" Width="120"/>
-        <Button Content="Hoàn Thành" HorizontalAlignment="Left" Height="46" Margin="430,361,0,0" VerticalAlignment="Top" Width="161" Click="SukienHoanThanh"/>
-        <Button Content="Làm Mới" HorizontalAlignment="Left" Height="46" Margin="200,361,0,0" VerticalAlignment="Top" Width="160" Click="SukienLamMoi"/>
-        <Label Content="Địa chỉ:" HorizontalAlignment="Left" Height="24" Margin="468,213,0,0" VerticalAlignment="Top" Width="89"/>
-        <TextBox x:Name="AddressText" HorizontalAlignment="Left" Height="30" Margin="557,208,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="153"/>
-        <Label Content="Email:" HorizontalAlignment="Left" Height="26" Margin="99,271,0,0" VerticalAlignment="Top" Width="68"/>
-        <TextBox x:Name="EmailText" HorizontalAlignment="Left" Height="30" Margin="174,267,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="153"/>
-        <ComboBox x:Name="CCCDComboBox" HorizontalAlignment="Left" Height="24" Margin="174,91,0,0" VerticalAlignment="Top" Width="153" SelectedIndex="0" SelectionChanged="CCCDComboBox_SelectionChanged" IsEditable="True"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== HEADER BANNER ==================== -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradientBrush}" Padding="26,18">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="42"
+                        Height="42"
+                        CornerRadius="10"
+                        Background="#24FFFFFF"
+                        BorderBrush="#35FFFFFF"
+                        BorderThickness="1"
+                        Margin="0,0,14,0">
+                    <Path Data="M15,12 C17.21,12 19,10.21 19,8 C19,5.79 17.21,4 15,4 C12.79,4 11,5.79 11,8 C11,10.21 12.79,12 15,12 Z M6,10 L6,7 L4,7 L4,10 L1,10 L1,12 L4,12 L4,15 L6,15 L6,12 L9,12 L9,10 L6,10 Z M15,14 C12.33,14 7,15.34 7,18 L7,20 L23,20 L23,18 C23,15.34 17.67,14 15,14 Z"
+                          Fill="White"
+                          Width="20"
+                          Height="20"
+                          Stretch="Uniform"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="THÊM TÀI KHOẢN KHÁCH HÀNG"
+                               Foreground="White"
+                               FontSize="17.5"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Điền thông tin cá nhân hoặc chọn CCCD có sẵn để mở thêm tài khoản mới"
+                               Foreground="#BFDBFE"
+                               FontSize="12.5"
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== FORM CARD ==================== -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="24,20,24,20" Padding="24,20">
+            <StackPanel>
+                <!-- Section 1: Thông tin định danh -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <Border Width="4" Height="16" CornerRadius="2" Background="{StaticResource BrandPrimaryBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Thông tin định danh cá nhân" Style="{StaticResource SectionTitleStyle}"/>
+                </StackPanel>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="16"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- CCCD -->
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}">
+                            <Run Text="Số CCCD"/>
+                            <Run Text=" *" Foreground="{StaticResource AccentRoseBrush}"/>
+                        </TextBlock>
+                        <ComboBox x:Name="CCCDComboBox"
+                                  Style="{StaticResource ModernComboBoxStyle}"
+                                  IsEditable="True"
+                                  Tag="Nhập 12 số hoặc chọn CCCD cũ"
+                                  SelectionChanged="CCCDComboBox_SelectionChanged"/>
+                        <TextBlock Text="Chọn CCCD có sẵn để tự động điền thông tin khách hàng" Style="{StaticResource HintTextStyle}"/>
+                    </StackPanel>
+
+                    <!-- Ngày sinh + Quick Calendar Picker -->
+                    <StackPanel Grid.Row="0" Grid.Column="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}">
+                            <Run Text="Ngày sinh"/>
+                            <Run Text=" *" Foreground="{StaticResource AccentRoseBrush}"/>
+                        </TextBlock>
+                        <Grid>
+                            <TextBox x:Name="BirthdayText"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     Padding="11,0,38,0"
+                                     Tag="yyyy-MM-dd (VD: 2002-08-15)"/>
+                            <Button x:Name="BtnCalendar"
+                                    Style="{StaticResource InlineIconButtonStyle}"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,3,0"
+                                    ToolTip="Chọn ngày sinh từ lịch"
+                                    Click="BtnCalendar_Click">
+                                <Path Data="M19,4 L18,4 L18,2 L16,2 L16,4 L8,4 L8,2 L6,2 L6,4 L5,4 C3.89,4 3.01,4.9 3.01,6 L3,20 C3,21.1 3.89,22 5,22 L19,22 C20.1,22 21,21.1 21,20 L21,6 C21,4.9 20.1,4 19,4 Z M19,20 L5,20 L5,9 L19,9 L19,20 Z"
+                                      Fill="{StaticResource TextSecondaryBrush}"
+                                      Width="15"
+                                      Height="15"
+                                      Stretch="Uniform"/>
+                            </Button>
+                            <Popup x:Name="CalendarPopup"
+                                   PlacementTarget="{Binding ElementName=BirthdayText}"
+                                   Placement="Bottom"
+                                   StaysOpen="False"
+                                   AllowsTransparency="True">
+                                <Border Background="White"
+                                        BorderBrush="{StaticResource BorderBrushLight}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="6"
+                                        Effect="{StaticResource CardShadow}">
+                                    <Calendar x:Name="BirthdayCalendar"
+                                              SelectedDatesChanged="BirthdayCalendar_SelectedDatesChanged"/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <TextBlock Text="Định dạng bắt buộc: Năm-Tháng-Ngày (yyyy-MM-dd)" Style="{StaticResource HintTextStyle}"/>
+                    </StackPanel>
+
+                    <!-- Họ và tên -->
+                    <StackPanel Grid.Row="2" Grid.Column="0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}">
+                            <Run Text="Họ và tên"/>
+                            <Run Text=" *" Foreground="{StaticResource AccentRoseBrush}"/>
+                        </TextBlock>
+                        <TextBox x:Name="FullNameText"
+                                 Style="{StaticResource ModernTextBoxStyle}"
+                                 Tag="Nhập họ và tên khách hàng"/>
+                    </StackPanel>
+
+                    <!-- Giới tính -->
+                    <StackPanel Grid.Row="2" Grid.Column="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}">
+                            <Run Text="Giới tính"/>
+                            <Run Text=" *" Foreground="{StaticResource AccentRoseBrush}"/>
+                        </TextBlock>
+                        <ComboBox x:Name="GenderText"
+                                  Style="{StaticResource ModernComboBoxStyle}"
+                                  SelectedIndex="0">
+                            <ComboBoxItem Content="Nam"/>
+                            <ComboBoxItem Content="Nữ"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Divider -->
+                <Border Height="1" Background="{StaticResource BorderBrushLight}" Margin="0,20,0,18"/>
+
+                <!-- Section 2: Thông tin liên hệ & tài khoản -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <Border Width="4" Height="16" CornerRadius="2" Background="{StaticResource AccentTealBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="Thông tin liên hệ &amp; loại tài khoản" Style="{StaticResource SectionTitleStyle}"/>
+                </StackPanel>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="16"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Số điện thoại -->
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}">
+                            <Run Text="Số điện thoại"/>
+                            <Run Text=" *" Foreground="{StaticResource AccentRoseBrush}"/>
+                        </TextBlock>
+                        <TextBox x:Name="PhoneText"
+                                 Style="{StaticResource ModernTextBoxStyle}"
+                                 MaxLength="10"
+                                 Tag="10 chữ số (VD: 0912345678)"/>
+                    </StackPanel>
+
+                    <!-- Email -->
+                    <StackPanel Grid.Row="0" Grid.Column="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Email (không bắt buộc)"/>
+                        <TextBox x:Name="EmailText"
+                                 Style="{StaticResource ModernTextBoxStyle}"
+                                 Tag="tennguoidung@gmail.com"/>
+                    </StackPanel>
+
+                    <!-- Địa chỉ -->
+                    <StackPanel Grid.Row="2" Grid.Column="0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}">
+                            <Run Text="Địa chỉ liên hệ"/>
+                            <Run Text=" *" Foreground="{StaticResource AccentRoseBrush}"/>
+                        </TextBlock>
+                        <TextBox x:Name="AddressText"
+                                 Style="{StaticResource ModernTextBoxStyle}"
+                                 MaxLength="150"
+                                 Tag="Số nhà, đường, quận/huyện, tỉnh/TP"/>
+                    </StackPanel>
+
+                    <!-- Loại tài khoản -->
+                    <StackPanel Grid.Row="2" Grid.Column="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}">
+                            <Run Text="Loại tài khoản"/>
+                            <Run Text=" *" Foreground="{StaticResource AccentRoseBrush}"/>
+                        </TextBlock>
+                        <ComboBox x:Name="TypeText"
+                                  Style="{StaticResource ModernComboBoxStyle}"
+                                  SelectedIndex="0">
+                            <ComboBoxItem Content="Tài khoản thanh toán"/>
+                            <ComboBoxItem Content="Tài khoản tiết kiệm"/>
+                            <ComboBoxItem Content="Tài khoản vay"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Info Note Banner -->
+                <Border Background="{StaticResource BrandPrimaryLightBrush}"
+                        BorderBrush="#BFDBFE"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="12,10"
+                        Margin="0,18,0,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="M12,2 C6.48,2 2,6.48 2,12 C2,17.52 6.48,22 12,22 C17.52,22 22,17.52 22,12 C22,6.48 17.52,2 12,2 Z M13,17 L11,17 L11,11 L13,11 L13,17 Z M13,9 L11,9 L11,7 L13,7 L13,9 Z"
+                              Fill="{StaticResource BrandPrimaryBrush}"
+                              Width="16"
+                              Height="16"
+                              Stretch="Uniform"
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+                        <TextBlock Text="Mã tài khoản và mật khẩu bảo mật sẽ được cấp tự động. Số dư khởi tạo mặc định là 50,000 VNĐ."
+                                   Foreground="{StaticResource BrandPrimaryHoverBrush}"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ==================== FOOTER ACTION BAR ==================== -->
+        <Border Grid.Row="2"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrushLight}"
+                BorderThickness="0,1,0,0"
+                Padding="24,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Content="Làm mới"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        MinWidth="112"
+                        Click="SukienLamMoi"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button Content="Đóng"
+                            Style="{StaticResource GhostButtonStyle}"
+                            MinWidth="90"
+                            Margin="0,0,10,0"
+                            IsCancel="True"
+                            Click="SukienDong"/>
+                    <Button Content="Hoàn thành"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            MinWidth="148"
+                            IsDefault="True"
+                            Click="SukienHoanThanh"/>
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

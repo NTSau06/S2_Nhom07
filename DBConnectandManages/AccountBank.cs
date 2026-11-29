@@ -327,35 +327,6 @@ namespace BankingManagesandServicesApp.DBConnectandManages
 
             return null;
         }
-        public List<string> getalldistinctcccd() // lấy các CCCD hiện có
-        {
-            List<string> cccdList = new List<string>();
-            string query = @"SELECT DISTINCT CCCD FROM AccountBank WHERE CCCD IS NOT NULL AND CCCD <> '' ORDER BY CCCD";
-
-            DBConnect dbconnect = new DBConnect();
-            try
-            {
-                using SqlConnection conn = dbconnect.GetConnection();
-                using SqlCommand cmd = new SqlCommand(query, conn);
-
-                conn.Open();
-                using SqlDataReader reader = cmd.ExecuteReader();
-                while (reader.Read())
-                {
-                    string cccd = reader["CCCD"]?.ToString()?.Trim() ?? "";
-                    if (!string.IsNullOrEmpty(cccd))
-                    {
-                        cccdList.Add(cccd);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine("Lỗi getalldistinctcccd: " + ex.Message);
-            }
-
-            return cccdList;
-        }
         public List<AccountBank> searchaccounts( // Tìm kiếm 1 hoặc nhiều dòng dữ liệu theo ID , CCCD , Type, MinnimunMoney và MaximunMoney
             string? id = null,
             string? cccd = null,
@@ -477,6 +448,35 @@ namespace BankingManagesandServicesApp.DBConnectandManages
                 System.Diagnostics.Debug.WriteLine("Lỗi updatecontactinfo: " + ex.Message);
                 return false;
             }
+        }
+        public List<string> getalldistinctcccd() // lấy các CCCD hiện có
+        {
+            List<string> cccdList = new List<string>();
+            string query = @"SELECT DISTINCT CCCD FROM AccountBank WHERE CCCD IS NOT NULL AND CCCD <> '' ORDER BY CCCD";
+
+            DBConnect dbconnect = new DBConnect();
+            try
+            {
+                using SqlConnection conn = dbconnect.GetConnection();
+                using SqlCommand cmd = new SqlCommand(query, conn);
+
+                conn.Open();
+                using SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    string cccd = reader["CCCD"]?.ToString()?.Trim() ?? "";
+                    if (!string.IsNullOrEmpty(cccd))
+                    {
+                        cccdList.Add(cccd);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Lỗi getalldistinctcccd: " + ex.Message);
+            }
+
+            return cccdList;
         }
     }
 }

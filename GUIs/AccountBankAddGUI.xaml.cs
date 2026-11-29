@@ -1,28 +1,21 @@
-﻿using BankingManagesandServicesApp.Controls;
+using BankingManagesandServicesApp.Controls;
 using BankingManagesandServicesApp.DBConnectandManages;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace BankingManagesandServicesApp.GUIs
 {
     public partial class AccountBankAddGUI : Window
     {
-        AccountBankingControl abc;
-        string genderselected = "";
-        string typeselected = "";
+        private readonly AccountBankingControl abc;
+        private string genderselected = "";
+        private string typeselected = "";
         private readonly AccountBankingManageOverviewGUI? _ownerOverview;
         private bool _isLoadingCccd = false;
+
         public AccountBankAddGUI(AccountBankingManageOverviewGUI? ownerOverview = null)
         {
             InitializeComponent();
@@ -30,52 +23,98 @@ namespace BankingManagesandServicesApp.GUIs
             _ownerOverview = ownerOverview;
             LoadExistingCccdToComboBox();
         }
+
         public void showABAddG()
         {
             base.Show();
         }
+
+        private void BtnCalendar_Click(object sender, RoutedEventArgs e)
+        {
+            if (DateTime.TryParseExact(BirthdayText.Text?.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsed))
+            {
+                BirthdayCalendar.SelectedDate = parsed;
+                BirthdayCalendar.DisplayDate = parsed;
+            }
+            CalendarPopup.IsOpen = !CalendarPopup.IsOpen;
+        }
+
+        private void BirthdayCalendar_SelectedDatesChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (BirthdayCalendar.SelectedDate.HasValue)
+            {
+                BirthdayText.Text = BirthdayCalendar.SelectedDate.Value.ToString("yyyy-MM-dd");
+                CalendarPopup.IsOpen = false;
+            }
+        }
+
         private void SukienHoanThanh(object sender, RoutedEventArgs e)
         {
             if (GenderText.SelectedItem is ComboBoxItem itemgender)
             {
-                genderselected = itemgender.Content.ToString();
+                genderselected = itemgender.Content?.ToString() ?? string.Empty;
             }
             if (TypeText.SelectedItem is ComboBoxItem itemtype)
             {
-                typeselected = itemtype.Content.ToString();
+                typeselected = itemtype.Content?.ToString() ?? string.Empty;
             }
+
             string cccdInput = CCCDComboBox.Text?.Trim() ?? string.Empty;
-            int addaccountstatus = abc.addaccountcontrol(cccdInput, FullNameText.Text, genderselected, EmailText.Text, BirthdayText.Text, PhoneText.Text, AddressText.Text, typeselected);
+            int addaccountstatus = abc.addaccountcontrol(
+                cccdInput,
+                FullNameText.Text,
+                genderselected,
+                EmailText.Text,
+                BirthdayText.Text,
+                PhoneText.Text,
+                AddressText.Text,
+                typeselected);
+
             if (addaccountstatus == 1)
             {
-                MessageBox.Show("Tài khoản đã nhập không đúng định dạng", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Tài khoản đã nhập không đúng định dạng.\nVui lòng kiểm tra CCCD (12 số), SĐT (10 số), Ngày sinh (yyyy-MM-dd) và Email (@gmail.com).", "Lỗi định dạng", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (addaccountstatus == 3)
             {
-                MessageBox.Show("Tài khoản vừa nhập không khớp với tài khoản đã lưu", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Thông tin vừa nhập không khớp với hồ sơ khách hàng đã lưu theo CCCD này.", "Lỗi đối chiếu", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (addaccountstatus == 4)
             {
-                MessageBox.Show("Tài khoản đã tồn tại", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Khách hàng đã sở hữu loại tài khoản này.", "Tài khoản đã tồn tại", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (addaccountstatus == 5)
             {
-                MessageBox.Show("Email hoặc Số điện thoại bị trùng", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Email hoặc Số điện thoại đã được đăng ký cho tài khoản khác.", "Trùng thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (addaccountstatus == 6)
             {
-                MessageBox.Show("Thêm tài khoản thành công", "Thông Báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Thêm tài khoản thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 _ownerOverview?.loadAccountDataGrid();
+                LoadExistingCccdToComboBox();
             }
         }
+
         private void SukienLamMoi(object sender, RoutedEventArgs e)
         {
+            _isLoadingCccd = true;
+            CCCDComboBox.SelectedIndex = -1;
+            CCCDComboBox.Text = "";
+            _isLoadingCccd = false;
+
             FullNameText.Text = "";
             EmailText.Text = "";
             BirthdayText.Text = "";
             PhoneText.Text = "";
             AddressText.Text = "";
+            GenderText.SelectedIndex = 0;
+            TypeText.SelectedIndex = 0;
         }
+
+        private void SukienDong(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
         private void LoadExistingCccdToComboBox()
         {
             _isLoadingCccd = true;
@@ -84,6 +123,7 @@ namespace BankingManagesandServicesApp.GUIs
             CCCDComboBox.SelectedIndex = -1;
             _isLoadingCccd = false;
         }
+
         private void CCCDComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_isLoadingCccd) return;

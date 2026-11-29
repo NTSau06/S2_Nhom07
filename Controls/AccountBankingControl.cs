@@ -124,7 +124,7 @@ namespace BankingManagesandServicesApp.Controls
             if(ab.checkexistaccount_IDbyPhoneandEmail(Phone,Email) != "") // đã tồn tại
             {
                 return 5;
-            }    
+            }
             string ID = "";
             string password = "";
             if (Type=="Tài khoản thanh toán")

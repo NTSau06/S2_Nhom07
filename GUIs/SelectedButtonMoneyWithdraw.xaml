@@ -1,0 +1,420 @@
+﻿<Window x:Class="BankingManagesandServicesApp.GUIs.SelectedButtonMoneyWithdraw"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BankingManagesandServicesApp.GUIs"
+        mc:Ignorable="d"
+        Title="Rút Tiền - Chọn Mệnh Giá (ATM Services)"
+        Height="730"
+        Width="930"
+        MinHeight="500"
+        MinWidth="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F172A">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="AtmScreenBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FEF3C7" Offset="0.0"/>
+            <GradientStop Color="#FDE68A" Offset="0.55"/>
+            <GradientStop Color="#F59E0B" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="HeaderBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#1E1B4B" Offset="0.0"/>
+            <GradientStop Color="#312E81" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="AtmAmountButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="68"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#FFFBEB"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="BorderBrush" Value="#D97706"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CardBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="16,8">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#78350F"
+                                                  BlurRadius="10"
+                                                  ShadowDepth="2"
+                                                  Opacity="0.22"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CardBorder" Property="Background" Value="#FFFFFF"/>
+                                <Setter TargetName="CardBorder" Property="BorderBrush" Value="#1D4ED8"/>
+                                <Setter TargetName="CardBorder" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="CardBorder" Property="Background" Value="#DBEAFE"/>
+                                <Setter TargetName="CardBorder" Property="BorderBrush" Value="#1E40AF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CancelButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Width" Value="190"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#DC2626"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ExitBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="12,4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ExitBorder" Property="Background" Value="#B91C1C"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ExitBorder" Property="Background" Value="#991B1B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="18"
+            CornerRadius="18"
+            Background="#1E293B"
+            BorderBrush="#475569"
+            BorderThickness="2"
+            Padding="14">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="24" ShadowDepth="6" Opacity="0.55"/>
+        </Border.Effect>
+
+        <Border CornerRadius="12"
+                Background="{StaticResource AtmScreenBrush}"
+                BorderBrush="#92400E"
+                BorderThickness="2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="74"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="74"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0"
+                        Background="{StaticResource HeaderBrush}"
+                        CornerRadius="10,10,0,0"
+                        Padding="22,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0"
+                                   Text="RÚT TIỀN MẶT - CHỌN SỐ TIỀN CẦN RÚT"
+                                   Foreground="#FFFFFF"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+
+                        <Border Grid.Column="1"
+                                Background="#312E81"
+                                BorderBrush="#818CF8"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,6"
+                                VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Số dư: "
+                                           Foreground="#C7D2FE"
+                                           FontSize="12"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtAvailableBalance"
+                                           Text="0 VND"
+                                           Foreground="#FDE68A"
+                                           FontSize="13"
+                                           FontWeight="Bold"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Hướng dẫn -->
+                <StackPanel Grid.Row="1"
+                            HorizontalAlignment="Center"
+                            Margin="0,14,0,6">
+                    <TextBlock Text="Vui lòng chọn số tiền cần rút"
+                               Foreground="#451A03"
+                               FontSize="19"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <Border Height="2"
+                            Width="220"
+                            Background="#B45309"
+                            Opacity="0.45"
+                            CornerRadius="1"
+                            Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <!-- Lưới 2 cột (trái / phải) 4 dòng mệnh giá kiểu ATM -->
+                <Grid Grid.Row="2"
+                      Margin="36,6,36,6"
+                      VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="36"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="14"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="14"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="14"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Trái 1: 200,000 -->
+                    <Button x:Name="Btn200k"
+                            Grid.Row="0" Grid.Column="0"
+                            Tag="200000"
+                            Style="{StaticResource AtmAmountButtonStyle}"
+                            HorizontalContentAlignment="Left"
+                            Click="AmountButton_Click">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="89*"/>
+                                <ColumnDefinition Width="278*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="200,000 đ"
+                                       Foreground="#0F172A"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center" Grid.ColumnSpan="3" Margin="0,0,8,0"/>
+                            <TextBlock Grid.Column="2"
+                                       Text="›"
+                                       Foreground="#D97706"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Phải 1: 500,000 -->
+                    <Button x:Name="Btn500k"
+                            Grid.Row="0" Grid.Column="2"
+                            Tag="500000"
+                            Style="{StaticResource AtmAmountButtonStyle}"
+                            HorizontalContentAlignment="Right"
+                            Click="AmountButton_Click">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="‹"
+                                       Foreground="#D97706"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock
+                                       Text="500,000 đ"
+                                       Foreground="#0F172A"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       TextAlignment="Right"
+                                       VerticalAlignment="Top" Grid.ColumnSpan="2" Margin="-31,8,39,0"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Trái 2: 1,000,000 -->
+                    <Button x:Name="Btn1m"
+                            Grid.Row="2" Grid.Column="0"
+                            Tag="1000000"
+                            Style="{StaticResource AtmAmountButtonStyle}"
+                            HorizontalContentAlignment="Left"
+                            Click="AmountButton_Click">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="1,000,000 đ"
+                                       Foreground="#0F172A"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="›"
+                                       Foreground="#D97706"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Phải 2: 2,000,000 -->
+                    <Button x:Name="Btn2m"
+                            Grid.Row="2" Grid.Column="2"
+                            Tag="2000000"
+                            Style="{StaticResource AtmAmountButtonStyle}"
+                            HorizontalContentAlignment="Right"
+                            Click="AmountButton_Click">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="‹"
+                                       Foreground="#D97706"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock
+                                       Text="2,000,000 đ"
+                                       Foreground="#0F172A"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       TextAlignment="Right"
+                                       VerticalAlignment="Top" Grid.ColumnSpan="2" Margin="-28,8,36,0"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Trái 3: 3,000,000 -->
+                    <Button x:Name="Btn3m"
+                            Grid.Row="4" Grid.Column="0"
+                            Tag="3000000"
+                            Style="{StaticResource AtmAmountButtonStyle}"
+                            HorizontalContentAlignment="Left"
+                            Click="AmountButton_Click">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="3,000,000 đ"
+                                       Foreground="#0F172A"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="›"
+                                       Foreground="#D97706"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Phải 3: 5,000,000 -->
+                    <Button x:Name="Btn5m"
+                            Grid.Row="4" Grid.Column="2"
+                            Tag="5000000"
+                            Style="{StaticResource AtmAmountButtonStyle}"
+                            HorizontalContentAlignment="Right"
+                            Click="AmountButton_Click">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="‹"
+                                       Foreground="#D97706"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock
+                                       Text="5,000,000 đ"
+                                       Foreground="#0F172A"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       TextAlignment="Right"
+                                       VerticalAlignment="Top" Grid.ColumnSpan="2" Margin="-30,8,38,0"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Trái 4: 10,000,000 -->
+
+                    <!-- Phải 4: SỐ KHÁC (chuyển sang giao diện Nhập số tiền) -->
+                    <Button x:Name="BtnSoKhac"
+                            Grid.Row="6"
+                            Style="{StaticResource AtmAmountButtonStyle}"
+                            HorizontalContentAlignment="Right"
+                            Click="BtnSoKhac_Click" Grid.ColumnSpan="3" Margin="206,0,206,0">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="‹"
+                                       Foreground="#1D4ED8"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock
+                                       Text="SỐ KHÁC"
+                                       Foreground="#1E1B4B"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       TextAlignment="Right"
+                                       VerticalAlignment="Top" Grid.ColumnSpan="2" Margin="-26,9,34,0"/>
+                        </Grid>
+                    </Button>
+                </Grid>
+
+                <!-- Chân màn hình -->
+                <Grid Grid.Row="3" Margin="28,0,28,12" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="CHỌN MỆNH GIÁ HOẶC NHẤN &quot;SỐ KHÁC&quot; ĐỂ NHẬP TÙY Ý"
+                               Foreground="#78350F"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"/>
+
+                    <Button x:Name="BtnQuayLai"
+                            Grid.Column="1"
+                            Content="Quay lại"
+                            Style="{StaticResource CancelButtonStyle}"
+                            Click="BtnQuayLai_Click"/>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
+</Window>
