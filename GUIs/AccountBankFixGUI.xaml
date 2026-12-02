@@ -58,18 +58,17 @@
 
                 <!-- Unsaved Changes Status Pill -->
                 <Border x:Name="BadgeChangeStatus"
-                        Grid.Column="1"
                         Background="#22FFFFFF"
                         BorderBrush="#38FFFFFF"
                         BorderThickness="1"
                         CornerRadius="14"
                         Padding="12,5"
-                        VerticalAlignment="Center">
+                        VerticalAlignment="Center" Margin="472,0,3,0">
                     <TextBlock x:Name="TxtChangeStatus"
                                Text="Chưa có thay đổi"
                                Foreground="#E2E8F0"
                                FontSize="11.5"
-                               FontWeight="SemiBold"/>
+                               FontWeight="SemiBold" HorizontalAlignment="Left" Width="143" Margin="7,0,0,0"/>
                 </Border>
             </Grid>
         </Border>

@@ -20,6 +20,7 @@ namespace BankingManagesandServicesApp.GUIs
         private readonly string _originalEmail;
 
         private bool _isInitialized = false;
+        public bool IsUpdated { get; private set; } = false;
 
         public AccountBankFixGUI(AccountBank account)
         {
@@ -91,22 +92,24 @@ namespace BankingManagesandServicesApp.GUIs
                 AddressText.Text,
                 EmailText.Text
             );
-
             if (updatestatus == 1)
             {
-                MessageBox.Show("Thông tin nhập chưa đúng định dạng.\nVui lòng kiểm tra SĐT (10 chữ số), Địa chỉ (tối đa 150 ký tự) và Email (@gmail.com).", "Lỗi cập nhật", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Thông tin nhập chưa đúng định dạng.\nVui lòng kiểm tra SĐT (10 chữ số), Địa chỉ (tối đa 150 ký tự) và Email (@gmail.com).",
+                    "Lỗi cập nhật",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
             }
             else if (updatestatus == 2)
             {
-                MessageBox.Show("Tài khoản đã được cập nhật thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                try
-                {
-                    DialogResult = true;
-                }
-                catch (InvalidOperationException)
-                {
-                    Close();
-                }
+                IsUpdated = true;
+                MessageBox.Show(
+                    "Tài khoản đã được cập nhật thành công!",
+                    "Thông báo",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information
+                );
             }
         }
 
