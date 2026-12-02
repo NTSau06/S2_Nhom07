@@ -201,6 +201,71 @@ namespace BankingManagesandServicesApp.DBConnectandManages
 
             return list;
         }
+        public List<AccountBank> queryaccountsbyCCCD(string checkCCCD) // truy vấn tất cả dòng dữ liệu bên sql server ( có điều kiện phải có checkCCCD này )
+        {
+            DBConnect dbconnect = new DBConnect();
+            SqlConnection checkconnect = dbconnect.GetConnection();
+            List<AccountBank> list = new List<AccountBank>();
+            try
+            {
+
+                checkconnect.Open();
+                string cautruyvan = @"SELECT ID, password, fullname, gender, birthday, CCCD, phone, address, email, type, providedate, money FROM AccountBank where CCCD = @CCCD";
+                SqlCommand cmd = new SqlCommand(cautruyvan, checkconnect);
+                cmd.Parameters.AddWithValue("@CCCD", checkCCCD);
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    string idaccvalue = reader["ID"]?.ToString() ?? "";
+                    string passwordaccvalue = reader["password"]?.ToString() ?? "";
+                    string fullnamevalue = reader["fullname"]?.ToString() ?? "";
+                    string gendervalue = reader["gender"]?.ToString() ?? "";
+
+                    DateOnly birthdayvalue = reader["birthday"] != DBNull.Value
+                        ? DateOnly.FromDateTime(Convert.ToDateTime(reader["birthday"]))
+                        : DateOnly.MinValue;
+
+                    string CCCDvalue = reader["CCCD"]?.ToString() ?? "";
+                    string phonevalue = reader["phone"]?.ToString() ?? "";
+                    string addressvalue = reader["address"]?.ToString() ?? "";
+                    string emailvalue = reader["email"] != DBNull.Value
+                        ? (reader["email"]?.ToString() ?? "")
+                        : "";
+                    string typeaccvalue = reader["type"]?.ToString() ?? "";
+
+                    DateTime provideaccdatevalue = reader["providedate"] != DBNull.Value
+                        ? Convert.ToDateTime(reader["providedate"])
+                        : DateTime.MinValue;
+
+                    int moneyvalue = reader["money"] != DBNull.Value
+                        ? Convert.ToInt32(reader["money"])
+                        : 0;
+
+                    AccountBank item = new AccountBank(
+                        idaccvalue,
+                        passwordaccvalue,
+                        fullnamevalue,
+                        gendervalue,
+                        birthdayvalue,
+                        CCCDvalue,
+                        phonevalue,
+                        addressvalue,
+                        emailvalue,
+                        typeaccvalue,
+                        provideaccdatevalue,
+                        moneyvalue
+                    );
+
+                    list.Add(item);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Lỗi queryallaccount: " + ex.Message);
+            }
+
+            return list;
+        }
         public AccountBank queryaccountbyID(string checkID) // truy vấn 1 dòng dữ liệu có ID bằng checkID ( dùng cho chức năng Xem chi tiết tài khoản , Chỉnh sửa tài khoản )
         {
             DBConnect dbconnect = new DBConnect();
@@ -417,14 +482,14 @@ namespace BankingManagesandServicesApp.DBConnectandManages
 
             return resultList;
         }
-        public bool updateaccount(string idacc, string cccd, string newPhone, string newAddress, string newEmail) // cập nhật 1 dòng dữ liệu bên sql server
+        public bool updateaccount(string cccd, string newPhone, string newAddress, string newEmail) // cập nhật 1 dòng dữ liệu bên sql server
         {
             string query = @"
         UPDATE dbo.AccountBank
         SET phone   = @phone,
             address = @address,
             email   = @email
-        WHERE ID = @ID AND CCCD = @CCCD";
+        WHERE CCCD = @CCCD";
 
             DBConnect dbconnect = new DBConnect();
             try
@@ -432,7 +497,6 @@ namespace BankingManagesandServicesApp.DBConnectandManages
                 using SqlConnection conn = dbconnect.GetConnection();
                 using SqlCommand cmd = new SqlCommand(query, conn);
 
-                cmd.Parameters.Add("@ID", SqlDbType.VarChar, 13).Value = idacc.Trim();
                 cmd.Parameters.Add("@CCCD", SqlDbType.VarChar, 12).Value = cccd.Trim();
                 cmd.Parameters.Add("@phone", SqlDbType.VarChar, 10).Value = newPhone.Trim();
                 cmd.Parameters.Add("@address", SqlDbType.NVarChar, 150).Value = newAddress.Trim();

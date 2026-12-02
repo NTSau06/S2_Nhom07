@@ -86,7 +86,6 @@ namespace BankingManagesandServicesApp.GUIs
         private void SukienHoanThanh(object sender, RoutedEventArgs e)
         {
             int updatestatus = abc.updateaccountcontrol(
-                _idacc,
                 _cccd,
                 PhoneText.Text,
                 AddressText.Text,

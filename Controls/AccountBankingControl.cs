@@ -227,7 +227,6 @@ namespace BankingManagesandServicesApp.Controls
             return ab.queryaccountbyID(idvalue);
         }
         public int updateaccountcontrol(
-            string idacc,
             string cccd,
             string phone,
             string address,
@@ -257,8 +256,12 @@ namespace BankingManagesandServicesApp.Controls
             {
                 return 1;
             }
-
-            bool updated = ab.updateaccount(idacc, cccd, phoneClean, addressClean, emailClean);
+            List<AccountBank> listacc = ab.queryaccountsbyCCCD(cccd);
+            for (int i = 0; i < listacc.Count; i++)
+            {
+                AccountBank acc = listacc[i];
+                acc.updateaccount(cccd, phoneClean, addressClean, emailClean);
+            }
             return 2;
         }
     }
