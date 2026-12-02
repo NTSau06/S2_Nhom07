@@ -68,11 +68,13 @@
 
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="Mã tài khoản" Style="{StaticResource FieldLabelStyle}"/>
-                        <TextBox x:Name="TxtSearchId"
-                                 Style="{StaticResource ModernTextBoxStyle}"
-                                 FontFamily="{StaticResource MonoFontFamily}"
-                                 MaxLength="13"
-                                 Tag="Nhập đủ 13 chữ số"/>
+                        <ComboBox x:Name="CboSearchId"
+                                  Style="{StaticResource ModernComboBoxStyle}"
+                                  FontFamily="{StaticResource MonoFontFamily}"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="True"
+                                  StaysOpenOnEdit="True"
+                                  SelectionChanged="CboSearchId_SelectionChanged"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="2">
@@ -81,7 +83,7 @@
                                  Style="{StaticResource ModernTextBoxStyle}"
                                  FontFamily="{StaticResource MonoFontFamily}"
                                  MaxLength="12"
-                                 Tag="Nhập đủ 12 chữ số"/>
+                                 Tag="Tự động điền khi chọn Mã TK hoặc nhập 12 số"/>
                     </StackPanel>
                 </Grid>
 
@@ -108,10 +110,11 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBox x:Name="TxtMinMoney"
-                                 Grid.Column="0"
-                                 Style="{StaticResource ModernTextBoxStyle}"
-                                 Tag="Từ (tối thiểu 50000)"/>
+                        <ComboBox x:Name="CboMinMoney"
+                                  Grid.Column="0"
+                                  Style="{StaticResource ModernComboBoxStyle}"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="True"/>
 
                         <TextBlock Grid.Column="1"
                                    Text="—"
@@ -120,12 +123,13 @@
                                    VerticalAlignment="Center"
                                    Margin="12,0"/>
 
-                        <TextBox x:Name="TxtMaxMoney"
-                                 Grid.Column="2"
-                                 Style="{StaticResource ModernTextBoxStyle}"
-                                 Tag="Đến (lớn hơn 50000)"/>
+                        <ComboBox x:Name="CboMaxMoney"
+                                  Grid.Column="2"
+                                  Style="{StaticResource ModernComboBoxStyle}"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="True"/>
                     </Grid>
-                    <TextBlock Text="Để trống bất kỳ trường nào nếu không muốn lọc theo tiêu chí đó." Style="{StaticResource HintTextStyle}"/>
+                    <TextBlock Text="Chọn mệnh giá có sẵn hoặc nhập số tiền mới. Để trống nếu không lọc theo tiêu chí đó." Style="{StaticResource HintTextStyle}"/>
                 </StackPanel>
             </StackPanel>
         </Border>
