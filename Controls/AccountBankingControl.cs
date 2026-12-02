@@ -124,7 +124,7 @@ namespace BankingManagesandServicesApp.Controls
             if (checksame != null && (birthday1 != checksame.birthday || FullName != checksame.fullname || Phone != checksame.phone || Address != checksame.address || Email != checksame.email))
             {
                 return 5; // thông tin nhập bị sai so với thông tin tài khoản hiện tại
-            }
+            } 
             // lúc thỏa hết ( đúng hết )
             string ID = "";
             string password = "";
@@ -139,6 +139,11 @@ namespace BankingManagesandServicesApp.Controls
             else if (Type == "Tài khoản vay")
             {
                 ID = CCCD + "3";
+            }
+            if (checksame != null && DateTime.TryParseExact(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime ketQuaDateTimedau) == true)
+            {
+                ab.addaccount(new AccountBank(ID, checksame.passwordacc, FullName, Gender, birthday, CCCD, Phone, Address, Email, Type, ketQuaDateTimedau, 50000));
+                return 6;
             }
             password = GenerateRandomString(8,15);
             if (DateTime.TryParseExact(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),"yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture,DateTimeStyles.None,out DateTime ketQuaDateTime)==true)
