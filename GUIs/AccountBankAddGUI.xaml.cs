@@ -76,15 +76,15 @@ namespace BankingManagesandServicesApp.GUIs
             }
             else if (addaccountstatus == 3)
             {
-                MessageBox.Show("Thông tin vừa nhập không khớp với hồ sơ khách hàng đã lưu theo CCCD này.", "Lỗi đối chiếu", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Phone hoặc Email đã có chủ", "Lỗi đối chiếu", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (addaccountstatus == 4)
             {
-                MessageBox.Show("Khách hàng đã sở hữu loại tài khoản này.", "Tài khoản đã tồn tại", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Tài khoản này đã tồn tại", "Tài khoản đã tồn tại", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (addaccountstatus == 5)
             {
-                MessageBox.Show("Email hoặc Số điện thoại đã được đăng ký cho tài khoản khác.", "Trùng thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Thông tin nhập không khớp với thông tin tài khoản này đã tạo", "Tài khoản đã tồn tại", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             else if (addaccountstatus == 6)
             {

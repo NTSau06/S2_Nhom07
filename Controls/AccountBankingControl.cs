@@ -56,7 +56,7 @@ namespace BankingManagesandServicesApp.Controls
 
             return true;
         }
-        public string GenerateRandomString(int minLength, int maxLength) // tạo ngẫu nhiên password 
+        public string GenerateRandomString(int minLength, int maxLength) // tạo ngẫu nhiên password
         {
             string LowerChars = "abcdefghijklmnopqrstuvwxyz";
             string UpperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -113,18 +113,19 @@ namespace BankingManagesandServicesApp.Controls
             }
             DateOnly.TryParseExact(Birthday, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateOnly birthday1);
             AccountBank checksame = ab.queryaccountbyCCCD(CCCD);
-            if ((CCCD == checksame.CCCD && Type == checksame.typeacc) && (birthday1 != checksame.birthday || FullName != checksame.fullname || Phone != checksame.phone || Address != checksame.address || Email != checksame.email))
+            if(checksame==null && ab.checkexistaccount_IDbyPhoneandEmail(Phone, Email) != "") // CCCD chưa có mà thông tin Phone với Email nhập vào đã có chủ tài khoản rồi
             {
-                return 3; // thông tin nhập bị sai so với thông tin tài khoản hiện tại
-            }    
-            if (ab.checkexistaccount_IDbyCCCDandtypeacc(CCCD, Type) != "") // đã tồn tại
+                return 3;
+            }
+            if (checksame != null && ab.checkexistaccount_IDbyCCCDandtypeacc(CCCD,Type)!="" && birthday1 == checksame.birthday && FullName == checksame.fullname && Phone == checksame.phone && Address == checksame.address && Email == checksame.email) // Tài khoản này đã tồn tại rồi
             {
                 return 4;
             }
-            if(ab.checkexistaccount_IDbyPhoneandEmail(Phone,Email) != "") // đã tồn tại
+            if (checksame != null && (birthday1 != checksame.birthday || FullName != checksame.fullname || Phone != checksame.phone || Address != checksame.address || Email != checksame.email))
             {
-                return 5;
+                return 5; // thông tin nhập bị sai so với thông tin tài khoản hiện tại
             }
+            // lúc thỏa hết ( đúng hết )
             string ID = "";
             string password = "";
             if (Type=="Tài khoản thanh toán")

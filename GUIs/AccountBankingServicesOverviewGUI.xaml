@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BankingManagesandServicesApp.GUIs"
         mc:Ignorable="d"
         Title="Dịch Vụ Ngân Hàng - ATM Services"
-        Height="560"
+        Height="595"
         Width="920"
         MinHeight="500"
         MinWidth="800"
@@ -143,7 +143,7 @@
                                        Foreground="#FFFFFF"
                                        FontSize="18"
                                        FontWeight="Bold"
-                                       Margin="0,2,0,0" Width="445"/>
+                                       Margin="0,2,0,0"/>
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -151,7 +151,7 @@
                 <!-- Dòng hướng dẫn lựa chọn dịch vụ -->
                 <StackPanel Grid.Row="1"
                             HorizontalAlignment="Center"
-                            Margin="0,18,0,8">
+                            Margin="0,14,0,6">
                     <TextBlock Text="Vui lòng lựa chọn loại giao dịch"
                                Foreground="#451A03"
                                FontSize="20"
@@ -167,7 +167,7 @@
 
                 <!-- 2 Cột dịch vụ trái - phải giống bố cục ATM -->
                 <Grid Grid.Row="2"
-                      Margin="36,10,36,10"
+                      Margin="36,8,36,8"
                       VerticalAlignment="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -176,7 +176,9 @@
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="24"/>
+                        <RowDefinition Height="18"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="18"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
@@ -365,6 +367,55 @@
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"/>
                             </Border>
+                        </Grid>
+                    </Button>
+
+                    <!-- CỘT TRÁI - DÒNG 3: VAY TIỀN -->
+                    <Button x:Name="BtnVayTien"
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Style="{StaticResource AtmServiceButtonStyle}"
+                            HorizontalContentAlignment="Left"
+                            Click="BtnVayTien_Click" Grid.ColumnSpan="3" Margin="203,0,203,0">
+                        <Grid Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Button}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+                                    Width="42"
+                                    Height="42"
+                                    CornerRadius="8"
+                                    Background="#CCFBF1"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="₫"
+                                           Foreground="#0F766E"
+                                           FontSize="20"
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="VAY TIỀN"
+                                           Foreground="#0F172A"
+                                           FontSize="16"
+                                           FontWeight="Bold"/>
+                                <TextBlock Text="Đăng ký &amp; giải ngân khoản vay"
+                                           Foreground="#64748B"
+                                           FontSize="12"
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2"
+                                       Text="›"
+                                       Foreground="#D97706"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"
+                                       Margin="8,0,0,0"/>
                         </Grid>
                     </Button>
                 </Grid>

@@ -1,6 +1,9 @@
 using BankingManagesandServicesApp.Controls;
 using BankingManagesandServicesApp.DBConnectandManages;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -26,6 +29,37 @@ namespace BankingManagesandServicesApp.GUIs
         public void showABSearchG()
         {
             base.Show();
+        }
+
+        // Logic lọc nhanh cho thanh tìm kiếm ở giao diện tổng quan
+        public static List<AccountBank> FilterQuickAccounts(IEnumerable<AccountBank> sourceAccounts, string? keywordText)
+        {
+            List<AccountBank> baseList = sourceAccounts?.ToList() ?? new List<AccountBank>();
+            string keyword = keywordText?.Trim() ?? string.Empty;
+
+            if (string.IsNullOrEmpty(keyword))
+            {
+                return baseList;
+            }
+
+            bool isMoneyKeyword = long.TryParse(keyword, out long searchMoney);
+            bool isBirthdayKeyword = DateOnly.TryParseExact(
+                keyword,
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out DateOnly searchBirthday
+            );
+
+            return baseList.Where(a =>
+                (!string.IsNullOrEmpty(a.idacc) && a.idacc.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(a.fullname) && a.fullname.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(a.CCCD) && a.CCCD.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(a.typeacc) && a.typeacc.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(a.gender) && a.gender.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
+                (isMoneyKeyword && a.money == searchMoney) ||
+                (isBirthdayKeyword && a.birthday == searchBirthday)
+            ).ToList();
         }
 
         private void SukienTimKiem(object sender, RoutedEventArgs e)

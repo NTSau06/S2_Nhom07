@@ -33,6 +33,26 @@ namespace BankingManagesandServicesApp.GUIs
             loadAccountDataGrid();
         }
 
+        private AccountBankSearchGUI GetOrCreateSearchWindow(bool showWindow)
+        {
+            if (_searchWindow == null || !_searchWindow.IsLoaded)
+            {
+                _searchWindow = new AccountBankSearchGUI(this)
+                {
+                    Owner = this
+                };
+                _searchWindow.Closed += (_, _) => _searchWindow = null;
+            }
+
+            if (showWindow)
+            {
+                _searchWindow.showABSearchG();
+                _searchWindow.Focus();
+            }
+
+            return _searchWindow;
+        }
+
         private void SukienThemTaiKhoan(object sender, RoutedEventArgs e)
         {
             AccountBankAddGUI accaddGUI = new AccountBankAddGUI(this)
@@ -44,17 +64,7 @@ namespace BankingManagesandServicesApp.GUIs
 
         private void SukienTimKiemTaiKhoan(object sender, RoutedEventArgs e)
         {
-            if (_searchWindow == null || !_searchWindow.IsLoaded)
-            {
-                _searchWindow = new AccountBankSearchGUI(this)
-                {
-                    Owner = this
-                };
-                _searchWindow.Closed += (_, _) => _searchWindow = null;
-            }
-
-            _searchWindow.showABSearchG();
-            _searchWindow.Focus();
+            GetOrCreateSearchWindow(showWindow: true);
         }
 
         private void SukienTaiLai(object sender, RoutedEventArgs e)
@@ -147,25 +157,19 @@ namespace BankingManagesandServicesApp.GUIs
             ApplyQuickFilterAndRender();
         }
 
+        // Hỗ trợ nhấn Enter trên ô tìm kiếm nhanh để cập nhật ngay
+        private void TxtQuickFilter_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                ApplyQuickFilterAndRender();
+                e.Handled = true;
+            }
+        }
+
         private void ApplyQuickFilterAndRender()
         {
-            string keyword = TxtQuickFilter?.Text?.Trim() ?? string.Empty;
-            List<AccountBank> displayed;
-
-            if (string.IsNullOrEmpty(keyword))
-            {
-                displayed = _baseAccounts;
-            }
-            else
-            {
-                displayed = _baseAccounts.Where(a =>
-                    (!string.IsNullOrEmpty(a.idacc) && a.idacc.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
-                    (!string.IsNullOrEmpty(a.fullname) && a.fullname.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
-                    (!string.IsNullOrEmpty(a.CCCD) && a.CCCD.Contains(keyword, StringComparison.OrdinalIgnoreCase)) ||
-                    (!string.IsNullOrEmpty(a.typeacc) && a.typeacc.Contains(keyword, StringComparison.OrdinalIgnoreCase))
-                ).ToList();
-            }
-
+            List<AccountBank> displayed = AccountBankSearchGUI.FilterQuickAccounts(_baseAccounts, TxtQuickFilter?.Text);
             AccountDataGrid.ItemsSource = displayed;
             UpdateSummaryMetrics(displayed);
         }

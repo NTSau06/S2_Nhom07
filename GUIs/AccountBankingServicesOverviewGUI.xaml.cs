@@ -48,5 +48,10 @@ namespace BankingManagesandServicesApp.GUIs
         {
 
         }
+
+        private void BtnVayTien_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
