@@ -16,6 +16,14 @@ namespace BankingClientApp
             FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
                 new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(vi.IetfLanguageTag)));
             base.OnStartup(e);
+
+            bool openCreditCard = Array.Exists(e.Args,
+                argument => string.Equals(argument, "--credit-card", StringComparison.OrdinalIgnoreCase));
+            Window initialWindow = openCreditCard
+                ? new GUIs.CreditCardRegistrationGUI()
+                : new GUIs.DepositGUI();
+            MainWindow = initialWindow;
+            initialWindow.Show();
         }
     }
 }

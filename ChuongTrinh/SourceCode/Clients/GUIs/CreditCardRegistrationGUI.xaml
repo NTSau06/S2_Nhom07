@@ -1,0 +1,167 @@
+<Window x:Class="BankingClientApp.GUIs.CreditCardRegistrationGUI"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Đăng ký thẻ tín dụng" Height="760" Width="1000" MinHeight="680" MinWidth="850"
+        Background="#FFF1B8" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Window.Resources>
+        <ResourceDictionary Source="/BankingManagesandServicesApp;component/GUIs/CommonStyles.xaml"/>
+    </Window.Resources>
+    <Border Margin="14" Background="#FFF1B8" BorderBrush="#334155" BorderThickness="2" CornerRadius="16">
+        <Grid ClipToBounds="True">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Padding="22,16" CornerRadius="14,14,0,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#211B52" Offset="0"/>
+                        <GradientStop Color="#383078" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Đóng" Click="Close_Click"
+                            Background="#DC2626" Foreground="White" BorderThickness="0"
+                            Padding="14,8" Margin="0,0,18,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="ĐĂNG KÝ THẺ TÍN DỤNG" FontSize="19" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Giao diện minh họa • Chưa gửi yêu cầu đăng ký" FontSize="12" Foreground="#E0DDF5" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="2" Background="#302A70" BorderBrush="#7770C8" BorderThickness="1"
+                            CornerRadius="16" Padding="14,7" VerticalAlignment="Center">
+                        <TextBlock x:Name="AccountText" Foreground="White" FontFamily="Consolas"/>
+                    </Border>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="26,20">
+                    <TextBlock Text="CHỌN THẺ PHÙ HỢP VỚI BẠN" FontSize="23" FontWeight="Bold"
+                               Foreground="#34285F" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Thiết kế thẻ theo phong cách vàng kem trong báo cáo."
+                               FontSize="13" Foreground="#70563A" HorizontalAlignment="Center" Margin="0,4,0,18"/>
+                    <UniformGrid Columns="3" Margin="0,0,0,18">
+                        <Border Background="#FFFCED" BorderBrush="#E59A32" BorderThickness="1.5"
+                                CornerRadius="12" Padding="12" Margin="0,0,8,0">
+                            <StackPanel>
+                                <Border Height="112" CornerRadius="10" Padding="14">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#F9D976" Offset="0"/>
+                                            <GradientStop Color="#F39F35" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <StackPanel>
+                                        <TextBlock Text="NHÓM 07 • GOLD" Foreground="#5C3518" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock Text="✦   VISA" Foreground="#5C3518" FontSize="15" FontWeight="Bold"
+                                                   HorizontalAlignment="Right" Margin="0,22,0,0"/>
+                                        <TextBlock Text="••••  ••••  ••••  0000" Foreground="#5C3518" FontFamily="Consolas"
+                                                   FontSize="11" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <RadioButton Content="Thẻ Gold" IsChecked="True" FontWeight="Bold"
+                                             Foreground="#34285F" Margin="2,10,0,0"/>
+                                <TextBlock Text="Hạn mức đề xuất: đến 50 triệu VNĐ" FontSize="11"
+                                           Foreground="#70563A" Margin="2,4,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#FFFCED" BorderBrush="#E59A32" BorderThickness="1.5"
+                                CornerRadius="12" Padding="12" Margin="4,0">
+                            <StackPanel>
+                                <Border Height="112" CornerRadius="10" Padding="14">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#30245F" Offset="0"/>
+                                            <GradientStop Color="#7660A8" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <StackPanel>
+                                        <TextBlock Text="NHÓM 07 • PREMIUM" Foreground="#FFF1B8" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock Text="✦   VISA" Foreground="#FFF1B8" FontSize="15" FontWeight="Bold"
+                                                   HorizontalAlignment="Right" Margin="0,22,0,0"/>
+                                        <TextBlock Text="••••  ••••  ••••  0000" Foreground="#FFF1B8" FontFamily="Consolas"
+                                                   FontSize="11" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <RadioButton Content="Thẻ Premium" FontWeight="Bold"
+                                             Foreground="#34285F" Margin="2,10,0,0"/>
+                                <TextBlock Text="Hạn mức đề xuất: đến 100 triệu VNĐ" FontSize="11"
+                                           Foreground="#70563A" Margin="2,4,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#FFFCED" BorderBrush="#E59A32" BorderThickness="1.5"
+                                CornerRadius="12" Padding="12" Margin="8,0,0,0">
+                            <StackPanel>
+                                <Border Height="112" CornerRadius="10" Padding="14">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#F5E7B2" Offset="0"/>
+                                            <GradientStop Color="#C7A74D" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <StackPanel>
+                                        <TextBlock Text="NHÓM 07 • SIGNATURE" Foreground="#493717" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock Text="✦   VISA" Foreground="#493717" FontSize="15" FontWeight="Bold"
+                                                   HorizontalAlignment="Right" Margin="0,22,0,0"/>
+                                        <TextBlock Text="••••  ••••  ••••  0000" Foreground="#493717" FontFamily="Consolas"
+                                                   FontSize="11" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <RadioButton Content="Thẻ Signature" FontWeight="Bold"
+                                             Foreground="#34285F" Margin="2,10,0,0"/>
+                                <TextBlock Text="Hạn mức đề xuất: theo hồ sơ khách hàng" FontSize="11"
+                                           Foreground="#70563A" Margin="2,4,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                    <Border Background="#FFFCED" BorderBrush="#E59A32" BorderThickness="1.5"
+                            CornerRadius="12" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="THÔNG TIN ĐĂNG KÝ" FontSize="15" FontWeight="Bold"
+                                       Foreground="#34285F" Margin="0,0,0,12"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Họ và tên" Style="{StaticResource FieldLabel}" Foreground="#70563A"/>
+                                    <TextBox x:Name="CustomerNameText" IsReadOnly="True" Padding="10,8" Margin="0,0,0,10"/>
+                                    <TextBlock Text="Số điện thoại" Style="{StaticResource FieldLabel}" Foreground="#70563A"/>
+                                    <TextBox Padding="10,8" ToolTip="Nhập số điện thoại liên hệ"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Số tài khoản liên kết" Style="{StaticResource FieldLabel}" Foreground="#70563A"/>
+                                    <TextBox x:Name="LinkedAccountText" IsReadOnly="True" Padding="10,8" Margin="0,0,0,10"/>
+                                    <TextBlock Text="Thu nhập hàng tháng (VNĐ)" Style="{StaticResource FieldLabel}" Foreground="#70563A"/>
+                                    <TextBox Padding="10,8" ToolTip="Nhập thu nhập hàng tháng"/>
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="Hạn mức tín dụng mong muốn" Style="{StaticResource FieldLabel}"
+                                       Foreground="#70563A" Margin="0,12,0,5"/>
+                            <ComboBox SelectedIndex="0" Padding="8">
+                                <ComboBoxItem Content="Chọn hạn mức"/>
+                                <ComboBoxItem Content="Dưới 20.000.000 VNĐ"/>
+                                <ComboBoxItem Content="20.000.000 – 50.000.000 VNĐ"/>
+                                <ComboBoxItem Content="50.000.000 – 100.000.000 VNĐ"/>
+                            </ComboBox>
+                            <CheckBox Content="Tôi đồng ý với điều khoản và chính sách sử dụng thẻ."
+                                      Foreground="#55452E" Margin="0,14,0,0"/>
+                            <TextBlock Text="Thông tin trên chỉ để xem trước giao diện. Không có yêu cầu nào được gửi hoặc lưu."
+                                       FontSize="12" Foreground="#8A622A" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="GỬI ĐĂNG KÝ" IsEnabled="False"
+                            Background="#29235F" Foreground="White" FontWeight="Bold"
+                            Padding="24,12" Margin="0,14,0,0" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>

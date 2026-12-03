@@ -6,11 +6,22 @@
 
 1. Dịch vụ SQL Server `SQLEXPRESS` cần đang chạy.
 2. Database `QuanLyGiaoDichNganHang` cần có 18 bảng từ file `SQLQuery3.sql` của nhóm. Máy hiện tại đã tạo database này; không chạy lại `CREATE DATABASE`.
-3. Mở `BankingManagesandServicesApp.csproj` trong Visual Studio và chạy F5, hoặc dùng terminal trong thư mục dự án:
+3. Cài .NET 9 SDK. Mở `BankingManagesandServicesApp.csproj` trong Visual Studio để chạy F5, hoặc dùng terminal trong thư mục dự án:
 
 ```powershell
 dotnet run --project .\BankingManagesandServicesApp.csproj
 ```
+
+## Mở riêng hai giao diện minh họa
+
+Mỗi lệnh mở riêng một cửa sổ. Thêm `--credit-card` để mở giao diện đăng ký thẻ; bỏ đối số để mở giao diện nạp tiền:
+
+```powershell
+& 'C:\Program Files\dotnet\dotnet.exe' run --project '.\Clients\BankingClientApp.csproj'
+& 'C:\Program Files\dotnet\dotnet.exe' run --project '.\Clients\BankingClientApp.csproj' -- --credit-card
+```
+
+Hai màn hình chỉ là bản minh họa, không cần đăng nhập/database và không xử lý hay lưu giao dịch/hồ sơ.
 
 4. Tại màn hình đăng nhập, bấm **Tạo dữ liệu demo**. Thao tác này thêm dữ liệu có mã `DEMO-` và tài khoản riêng, không xóa bảng, không đặt lại mật khẩu hiện có. Bấm nhiều lần không tạo trùng. Nếu mã demo bị trùng dữ liệu khác, chương trình dừng và báo lỗi.
 5. Đăng nhập:
