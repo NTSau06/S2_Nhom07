@@ -113,6 +113,16 @@
 
                         <Button x:Name="btnLogin" Content="Đăng nhập &amp; Giao dịch →"
                                 Style="{StaticResource PrimaryButton}" Height="44" FontSize="14" Click="btnLogin_Click"/>
+
+                        <TextBlock Text="Hoặc xem trước giao diện (không cần kết nối cơ sở dữ liệu)"
+                                   FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"
+                                   TextWrapping="Wrap" Margin="0,14,0,8"/>
+                        <UniformGrid Columns="2">
+                            <Button Content="💰 Xem thử nạp tiền" Style="{StaticResource WarningButton}"
+                                    Height="38" Margin="0,0,6,0" Click="btnPreviewDeposit_Click"/>
+                            <Button Content="💳 Xem thử đăng ký thẻ" Style="{StaticResource WarningButton}"
+                                    Height="38" Margin="6,0,0,0" Click="btnPreviewCreditCard_Click"/>
+                        </UniformGrid>
                     </StackPanel>
 
                     <!-- Logged-in Customer Dashboard -->
@@ -143,6 +153,13 @@
                                     Height="40" Margin="0,0,6,0" Click="btnMyCredit_Click"/>
                             <Button x:Name="btnMyDebt" Content="📊 Dư nợ của tôi" Style="{StaticResource PrimaryButton}"
                                     Height="40" Margin="6,0,0,0" Click="btnMyDebt_Click"/>
+                        </UniformGrid>
+
+                        <UniformGrid Columns="2" Margin="0,0,0,10">
+                            <Button x:Name="btnDeposit" Content="💰 Nạp tiền" Style="{StaticResource WarningButton}"
+                                    Height="40" Margin="0,0,6,0" Click="btnDeposit_Click"/>
+                            <Button x:Name="btnApplyCreditCard" Content="💳 Đăng ký thẻ tín dụng" Style="{StaticResource WarningButton}"
+                                    Height="40" Margin="6,0,0,0" Click="btnApplyCreditCard_Click"/>
                         </UniformGrid>
 
                         <Button x:Name="btnApplyLoan" Content="📝 Đăng ký vay vốn trực tuyến"

@@ -133,6 +133,16 @@ namespace BankingClientApp.GUIs
             RefreshCustomerInfo();
         }
 
+        private void btnPreviewDeposit_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFeature(new DepositGUI("1000000000001", "Khách hàng xem trước", 0));
+        }
+
+        private void btnPreviewCreditCard_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFeature(new CreditCardRegistrationGUI("1000000000001", "Khách hàng xem trước"));
+        }
+
         private void btnLogout_Click(object sender, RoutedEventArgs e)
         {
             customer = null;
@@ -167,6 +177,16 @@ namespace BankingClientApp.GUIs
         private void btnMyDebt_Click(object sender, RoutedEventArgs e)
         {
             if (customer != null) OpenFeature(new DebtTrackingGUI(customer.idacc));
+        }
+
+        private void btnDeposit_Click(object sender, RoutedEventArgs e)
+        {
+            if (customer != null) OpenFeature(new DepositGUI(customer.idacc, customer.fullname, customer.money));
+        }
+
+        private void btnApplyCreditCard_Click(object sender, RoutedEventArgs e)
+        {
+            if (customer != null) OpenFeature(new CreditCardRegistrationGUI(customer.idacc, customer.fullname));
         }
 
         private void btnApplyLoan_Click(object sender, RoutedEventArgs e)
