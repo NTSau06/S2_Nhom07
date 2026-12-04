@@ -76,8 +76,8 @@ namespace BankingManagesandServicesApp.GUIs
             decimal total = volumes.Sum(x => x.Amount);
             foreach (var v in volumes) v.Share = (double)(v.Amount / total * 100);
             VolumeGrid.ItemsSource = volumes;
-            TotalCountText.Text = $"Tổng số giao dịch: {volumes.Sum(x => x.Count):N0}";
-            TotalAmountText.Text = $"Tổng giá trị: {total:N0} VND";
+            TotalCountText.Text = volumes.Sum(x => x.Count).ToString("N0");
+            TotalAmountText.Text = $"{total:N0} VND";
 
             // UC1.2.5.3: hiệu quả từng dịch vụ
             StrategyGrid.ItemsSource = strategies;
@@ -85,6 +85,16 @@ namespace BankingManagesandServicesApp.GUIs
             // UC1.2.5.4: mặc định 30 ngày gần nhất
             FromDate.SelectedDate = DateTime.Today.AddDays(-30);
             ToDate.SelectedDate = DateTime.Today;
+
+            CapNhatThongKe();
+        }
+
+        /// <summary>Cập nhật 4 thẻ số liệu: tổng KPI, KPI đã đạt, dịch vụ tăng trưởng</summary>
+        private void CapNhatThongKe()
+        {
+            KpiCountText.Text = kpis.Count.ToString();
+            KpiDoneText.Text = $"{kpis.Count(k => k.Target > 0 && k.Actual >= k.Target)}/{kpis.Count}";
+            GrowthCountText.Text = $"{strategies.Count(s => s.Current >= s.Previous)}/{strategies.Count}";
         }
 
         // ---------- UC1.2.5.1 Quản lý KPI ----------
@@ -128,6 +138,7 @@ namespace BankingManagesandServicesApp.GUIs
                 editingKpi.Target = target;
             }
             KpiGrid.Items.Refresh();
+            CapNhatThongKe();
             StatusText.Text = "Cập nhật chỉ tiêu KPI thành công.";
             New_Click(sender, e);
         }
