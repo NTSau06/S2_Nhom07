@@ -143,6 +143,18 @@ namespace BankingClientApp.GUIs
             if (EnsureCustomerLoaded() && customer != null) OpenFeature(new DebtTrackingGUI(customer.idacc));
         }
 
+        private void btnDeposit_Click(object sender, RoutedEventArgs e)
+        {
+            if (EnsureCustomerLoaded() && customer != null)
+                OpenFeature(new DepositGUI(customer.idacc, customer.fullname, customer.money));
+        }
+
+        private void btnApplyCreditCard_Click(object sender, RoutedEventArgs e)
+        {
+            if (EnsureCustomerLoaded() && customer != null)
+                OpenFeature(new CreditCardRegistrationGUI(customer.idacc, customer.fullname));
+        }
+
         private void btnApplyLoan_Click(object sender, RoutedEventArgs e)
         {
             OpenFeature(new LoanApplicationGUI());
