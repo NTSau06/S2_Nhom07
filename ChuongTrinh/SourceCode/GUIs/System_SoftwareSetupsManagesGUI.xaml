@@ -1,0 +1,309 @@
+<Window x:Class="BankingManagesandServicesApp.GUIs.System_SoftwareSetupsManagesGUI"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BankingManagesandServicesApp.GUIs"
+        mc:Ignorable="d"
+        Title="Quản Lý Cài Đặt Hệ Thống"
+        Width="1060"
+        Height="740"
+        MinWidth="900"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource ModernWindowStyle}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Banner -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradientBrush}" Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="40" Height="40" CornerRadius="8" Background="#24FFFFFF" BorderBrush="#38FFFFFF" BorderThickness="1" Margin="0,0,14,0">
+                        <Path Data="M3,6 H15 M3,12 H15 M3,18 H15"
+                              Stroke="White"
+                              StrokeThickness="2"
+                              Stretch="Uniform"
+                              Width="18"
+                              Height="18"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="QUẢN LÝ CÀI ĐẶT HỆ THỐNG"
+                                   Foreground="White"
+                                   FontSize="17"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Quản lý tài khoản, hạn mức, tỷ giá và giám sát dữ liệu hệ thống"
+                                   Foreground="#DBEAFE"
+                                   FontSize="12"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Badge Tác nhân: Quản lý hệ thống -->
+                <Border Grid.Column="1"
+                        Background="#3360A5FA"
+                        BorderBrush="#4D93C5FD"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="14,8"
+                        VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="22" Height="22" Stroke="White" StrokeThickness="1.6" Margin="0,0,10,0"/>
+                        <StackPanel>
+                            <TextBlock Text="Tác nhân" Foreground="#DBEAFE" FontSize="10.5"/>
+                            <TextBlock Text="Quản lý hệ thống" Foreground="White" FontSize="13" FontWeight="Bold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 4 Thẻ thống kê tổng quan -->
+        <Grid Grid.Row="1" Margin="24,18,24,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Tổng tài khoản -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Tổng tài khoản" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TxtTotalAccounts" Text="" FontSize="18" FontWeight="Bold" Margin="0,8,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="8" Background="{StaticResource BrandPrimaryLightBrush}" VerticalAlignment="Top">
+                        <TextBlock Text="👥" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Đang hoạt động -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Đang hoạt động" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TxtActiveAccounts" Text="" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentEmeraldBrush}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="8" Background="{StaticResource AccentEmeraldLightBrush}" VerticalAlignment="Top">
+                        <TextBlock Text="✓" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AccentEmeraldBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Đang bị khóa -->
+            <Border Grid.Column="4" Style="{StaticResource CardBorderStyle}" Padding="14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Đang bị khóa" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TxtLockedAccounts" Text="" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentRoseBrush}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="8" Background="#FEE2E2" VerticalAlignment="Top">
+                        <TextBlock Text="🔒" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Sao lưu gần nhất -->
+            <Border Grid.Column="6" Style="{StaticResource CardBorderStyle}" Padding="14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Sao lưu gần nhất" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TxtLastBackup" Text="" FontSize="14" FontWeight="Bold" Margin="0,8,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="38" Height="38" CornerRadius="8" Background="{StaticResource AccentAmberLightBrush}" VerticalAlignment="Top">
+                        <TextBlock Text="🗄" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Khối chính: Tab điều hướng + Danh sách tài khoản + Form nhập nhanh -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="24,0,24,22" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Thanh tab -->
+                <Border Grid.Row="0" BorderBrush="{StaticResource BorderBrushLight}" BorderThickness="0,0,0,1" Margin="0,0,0,16">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="TabAccountManagement"
+                                Content="Quản lý tài khoản"
+                                Style="{StaticResource GhostButtonStyle}"
+                                Foreground="{StaticResource BrandPrimaryBrush}"
+                                BorderBrush="{StaticResource BrandPrimaryBrush}"
+                                BorderThickness="0,0,0,2"
+                                Padding="6,8"
+                                Margin="0,0,26,0"
+                                Click="TabAccountManagement_Click"/>
+                        <Button x:Name="TabTransactionLimits"
+                                Content="Hạn mức giao dịch"
+                                Style="{StaticResource GhostButtonStyle}"
+                                Padding="6,8"
+                                Margin="0,0,26,0"
+                                Click="TabTransactionLimits_Click"/>
+                        <Button x:Name="TabExchangeRates"
+                                Content="Tỷ giá tiền tệ"
+                                Style="{StaticResource GhostButtonStyle}"
+                                Padding="6,8"
+                                Margin="0,0,26,0"
+                                Click="TabExchangeRates_Click"/>
+                        <Button x:Name="TabDataMonitoring"
+                                Content="Giám sát dữ liệu"
+                                Style="{StaticResource GhostButtonStyle}"
+                                Padding="6,8"
+                                Click="TabDataMonitoring_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Toolbar Danh sách tài khoản -->
+                <Grid Grid.Row="1" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="Danh sách tài khoản"
+                               Style="{StaticResource SectionTitleStyle}"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Grid Width="190" Margin="0,0,10,0">
+                            <TextBox x:Name="TxtSearchUsername"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     TextChanged="TxtSearchUsername_TextChanged"/>
+                            <TextBlock Text="Tìm tên đăng nhập"
+                                       IsHitTestVisible="False"
+                                       VerticalAlignment="Center"
+                                       Margin="10,0,0,0">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=TxtSearchUsername}" Value="">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+
+                        <Button Content="🔒 Khóa / Mở khóa"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Margin="0,0,10,0"
+                                Click="BtnToggleLock_Click"/>
+                        <Button Content="🔑 Phân quyền"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="BtnPermissions_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Bảng danh sách tài khoản -->
+                <DataGrid Grid.Row="2"
+                          x:Name="DgSystemAccounts"
+                          Style="{StaticResource ModernDataGridStyle}"
+                          ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeaderStyle}"
+                          SelectionChanged="DgSystemAccounts_SelectionChanged"
+                          Margin="0,0,0,14">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="MÃ" Binding="{Binding Code}" Width="90"/>
+                        <DataGridTextColumn Header="TÊN ĐĂNG NHẬP" Binding="{Binding Username}" Width="180"/>
+                        <DataGridTextColumn Header="HỌ VÀ TÊN" Binding="{Binding FullName}" Width="*"/>
+                        <DataGridTextColumn Header="VAI TRÒ" Binding="{Binding Role}" Width="150"/>
+                        <DataGridTextColumn Header="TRẠNG THÁI" Binding="{Binding Status}" Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Thanh nhập thông tin tài khoản dưới bảng -->
+                <Border Grid.Row="3" Style="{StaticResource SubtleCardBorderStyle}" Padding="14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="210"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Tên đăng nhập" Style="{StaticResource FieldLabelStyle}" FontSize="12" Margin="0,0,0,5"/>
+                            <TextBox x:Name="TxtInputUsername" Style="{StaticResource ModernTextBoxStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Vai trò" Style="{StaticResource FieldLabelStyle}" FontSize="12" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="CboInputRole" Style="{StaticResource ModernComboBoxStyle}" SelectedIndex="0">
+                                <ComboBoxItem Content="Nhân viên"/>
+                                <ComboBoxItem Content="Quản lý hệ thống"/>
+                                <ComboBoxItem Content="Giao dịch viên"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Trạng thái" Style="{StaticResource FieldLabelStyle}" FontSize="12" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="CboInputStatus" Style="{StaticResource ModernComboBoxStyle}" SelectedIndex="0">
+                                <ComboBoxItem Content="Hoạt động"/>
+                                <ComboBoxItem Content="Bị khóa"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Button Grid.Column="6"
+                                Content="↻ Thêm mới"
+                                Style="{StaticResource OutlinePrimaryButtonStyle}"
+                                VerticalAlignment="Bottom"
+                                Click="BtnAddNew_Click"/>
+
+                        <Button Grid.Column="8"
+                                Content="+ Lưu tài khoản"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                VerticalAlignment="Bottom"
+                                Click="BtnSaveAccount_Click"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -5,6 +5,9 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/BankingManagesandServicesApp;component/GUIs/CommonStyles.xaml"/>
+                <ResourceDictionary Source="/BankingManagesandServicesApp;component/Styles/AccountBankTheme.xaml"/>
+                <ResourceDictionary Source="/BankingManagesandServicesApp;component/Styles/AtmServiceTheme.xaml"/>
+                <ResourceDictionary Source="/BankingManagesandServicesApp;component/Styles/AtmTheme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

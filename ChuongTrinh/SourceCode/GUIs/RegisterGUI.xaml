@@ -1,0 +1,188 @@
+<Window x:Class="BankingManagesandServicesApp.GUIs.RegisterGUI"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BankingManagesandServicesApp.GUIs"
+        mc:Ignorable="d"
+        Title="Đăng ký"
+        Width="440"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Style="{StaticResource ModernWindowStyle}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Banner -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradientBrush}" Padding="26,18">
+            <StackPanel>
+                <TextBlock Text="Banking - Nhóm 7"
+                           Foreground="White"
+                           FontSize="18"
+                           FontWeight="Bold"/>
+                <TextBlock Text="Quản lý giao dịch ngân hàng"
+                           Foreground="#DBEAFE"
+                           FontSize="12.5"
+                           Margin="0,3,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Form Content -->
+        <StackPanel Grid.Row="1" Margin="28,20,28,24">
+            <TextBlock Text="Đăng ký"
+                       Style="{StaticResource SectionTitleStyle}"
+                       FontSize="22"/>
+            <TextBlock Text="Tạo tài khoản trong vài phút"
+                       Style="{StaticResource HintTextStyle}"
+                       Margin="0,3,0,16"/>
+
+            <!-- Họ và tên -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="Họ và tên" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,5"/>
+                <Grid>
+                    <TextBox x:Name="TxtFullName" Style="{StaticResource ModernTextBoxStyle}" Height="36"/>
+                    <TextBlock Text="Nguyễn Văn A" FontSize="13" IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=TxtFullName}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </StackPanel>
+
+            <!-- Số CCCD -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="Số CCCD" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,5"/>
+                <Grid>
+                    <TextBox x:Name="TxtCCCD"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             FontFamily="{StaticResource MonoFontFamily}"
+                             MaxLength="12"
+                             Height="36"/>
+                    <TextBlock Text="12 chữ số" FontSize="13" IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=TxtCCCD}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </StackPanel>
+
+            <!-- Số điện thoại -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="Số điện thoại" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,5"/>
+                <Grid>
+                    <TextBox x:Name="TxtPhone"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             FontFamily="{StaticResource MonoFontFamily}"
+                             MaxLength="10"
+                             Height="36"/>
+                    <TextBlock Text="0901 234 567" FontSize="13" IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=TxtPhone}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </StackPanel>
+
+            <!-- Email -->
+            <StackPanel Margin="0,0,0,12">
+                <TextBlock Text="Email" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,5"/>
+                <Grid>
+                    <TextBox x:Name="TxtEmail" Style="{StaticResource ModernTextBoxStyle}" Height="36"/>
+                    <TextBlock Text="name@company.com" FontSize="13" IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource HintTextStyle}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=TxtEmail}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </StackPanel>
+
+            <!-- Mật khẩu -->
+            <StackPanel Margin="0,0,0,14">
+                <TextBlock Text="Mật khẩu" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,5"/>
+                <PasswordBox x:Name="PwdPassword"
+                             Height="36"
+                             Padding="10,6"
+                             Background="#FFFFFF"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             BorderBrush="{StaticResource BorderBrushLight}"
+                             BorderThickness="1"
+                             VerticalContentAlignment="Center"/>
+                <TextBlock Text="Tối thiểu 8 ký tự" Style="{StaticResource HintTextStyle}" FontSize="11.5" Margin="0,3,0,0"/>
+            </StackPanel>
+
+            <!-- Điều khoản sử dụng -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <CheckBox x:Name="ChkTerms"
+                          Content="Tôi đồng ý với "
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          FontSize="12.5"
+                          VerticalAlignment="Center"/>
+                <Button Content="điều khoản sử dụng"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Foreground="{StaticResource BrandPrimaryBrush}"
+                        Padding="0"
+                        Height="22"
+                        FontSize="12.5"
+                        Click="BtnTerms_Click"/>
+            </StackPanel>
+
+            <!-- Nút Tạo tài khoản -->
+            <Button x:Name="BtnCreateAccount"
+                    Content="Tạo tài khoản"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Height="40"
+                    FontSize="14"
+                    IsDefault="True"
+                    Click="BtnCreateAccount_Click"/>
+
+            <!-- Đã có tài khoản? Đăng nhập -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                <TextBlock Text="Đã có tài khoản?"
+                           Style="{StaticResource HintTextStyle}"
+                           FontSize="12.5"
+                           VerticalAlignment="Center"
+                           Margin="0,0,4,0"/>
+                <Button Content="Đăng nhập"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Foreground="{StaticResource BrandPrimaryBrush}"
+                        Padding="2,0"
+                        Height="24"
+                        FontSize="12.5"
+                        Click="BtnGoToLogin_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

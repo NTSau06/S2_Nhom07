@@ -12,7 +12,8 @@ using BankingManagesandServicesApp.DBManages;
 namespace BankingClientApp.GUIs
 {
     /// <summary>
-    /// Giao diện chuyển khoản dành cho Khách hàng (UC1.2.7).
+    /// Giao diện Chuyển khoản dành cho Khách hàng theo phong cách ATM đồng bộ với Rút tiền (Mục 1.6)
+    /// và tuân thủ chặt chẽ Sequence Diagram 1.3.7 (Chuyển khoản).
     /// </summary>
     public partial class TransferGUI : Window
     {
@@ -30,6 +31,7 @@ namespace BankingClientApp.GUIs
         private string lastCompletedIdtrs = "";
         private int checkedAmount, checkedFee;
         private bool loadingBeneficiary;
+        private string currentView = "input"; // input | confirm | otp | success | history | beneficiary
         private List<TransactionBank> allHistory = new();
 
         public TransferGUI(string idacc)
@@ -65,6 +67,72 @@ namespace BankingClientApp.GUIs
             LoadBeneficiary();
             LoadHistory();
             RefreshLockBanner();
+            SwitchView("input");
+        }
+
+        /// <summary>Chuyển đổi giữa các màn hình con trong quy trình chuyển khoản / lịch sử / danh bạ.</summary>
+        public void SwitchView(string view)
+        {
+            currentView = view;
+            pnlStepInput.Visibility = view == "input" ? Visibility.Visible : Visibility.Collapsed;
+            pnlStepConfirm.Visibility = view == "confirm" ? Visibility.Visible : Visibility.Collapsed;
+            pnlStepOtp.Visibility = view == "otp" ? Visibility.Visible : Visibility.Collapsed;
+            pnlStepSuccess.Visibility = view == "success" ? Visibility.Visible : Visibility.Collapsed;
+            pnlHistoryView.Visibility = view == "history" ? Visibility.Visible : Visibility.Collapsed;
+            pnlBeneficiaryView.Visibility = view == "beneficiary" ? Visibility.Visible : Visibility.Collapsed;
+
+            bool isTransferMode = view is "input" or "confirm" or "otp" or "success";
+            btnNavTransfer.Style = (Style)FindResource(isTransferMode ? "AtmHeaderActivePillButtonStyle" : "AtmHeaderPillButtonStyle");
+            btnNavHistory.Style = (Style)FindResource(view == "history" ? "AtmHeaderActivePillButtonStyle" : "AtmHeaderPillButtonStyle");
+            btnNavBeneficiary.Style = (Style)FindResource(view == "beneficiary" ? "AtmHeaderActivePillButtonStyle" : "AtmHeaderPillButtonStyle");
+
+            switch (view)
+            {
+                case "input":
+                    lblHeaderTitle.Text = "CHUYỂN KHOẢN - NHẬP THÔNG TIN GIAO DỊCH";
+                    lblFooterHint.Text = "NHẬP THÔNG TIN NGƯỜI NHẬN VÀ SỐ TIỀN CHUYỂN, SAU ĐÓ NHẤN \"TIẾP TỤC KIỂM TRA\"";
+                    break;
+                case "confirm":
+                    lblHeaderTitle.Text = "CHUYỂN KHOẢN - XÁC NHẬN THÔNG TIN & PHÍ";
+                    lblFooterHint.Text = "KIỂM TRA KỸ THÔNG TIN NGƯỜI NHẬN TRƯỚC KHI NHẤN \"XÁC NHẬN & GỬI MÃ OTP\"";
+                    break;
+                case "otp":
+                    lblHeaderTitle.Text = "CHUYỂN KHOẢN - XÁC THỰC MÃ OTP";
+                    lblFooterHint.Text = "NHẬP MÃ OTP 6 CHỮ SỐ ĐỂ HOÀN TẤT GIAO DỊCH (SAI 3 LẦN TẠM KHÓA 15 PHÚT)";
+                    break;
+                case "success":
+                    lblHeaderTitle.Text = "CHUYỂN KHOẢN - KẾT QUẢ & HÓA ĐƠN GIAO DỊCH";
+                    lblFooterHint.Text = "CHỌN \"IN HÓA ĐƠN\" HOẶC \"CHUYỂN KHOẢN TIẾP\" ĐỂ TIẾP TỤC";
+                    break;
+                case "history":
+                    lblHeaderTitle.Text = "CHUYỂN KHOẢN - LỊCH SỬ GIAO DỊCH";
+                    lblFooterHint.Text = "NHẤP ĐÚP VÀO GIAO DỊCH ĐỂ XUẤT CHỨNG TỪ HOẶC NHẤN \"QUAY LẠI\"";
+                    break;
+                case "beneficiary":
+                    lblHeaderTitle.Text = "CHUYỂN KHOẢN - DANH BẠ THỤ HƯỞNG";
+                    lblFooterHint.Text = "CHỌN NGƯỜI THỤ HƯỞNG ĐỂ CHUYỂN TIỀN NHANH HOẶC THÊM LIÊN HỆ MỚI";
+                    break;
+            }
+        }
+
+        private void btnNavTransfer_Click(object sender, RoutedEventArgs e)
+        {
+            if (currentView is "history" or "beneficiary")
+                SwitchView("input");
+        }
+
+        private void btnNavHistory_Click(object sender, RoutedEventArgs e)
+        {
+            otpTimer.Stop();
+            LoadHistory();
+            SwitchView("history");
+        }
+
+        private void btnNavBeneficiary_Click(object sender, RoutedEventArgs e)
+        {
+            otpTimer.Stop();
+            LoadBeneficiary();
+            SwitchView("beneficiary");
         }
 
         private void LoadSender()
@@ -81,9 +149,8 @@ namespace BankingClientApp.GUIs
                 senderBalance = acc.money;
                 senderName = acc.fullname;
                 senderPhone = acc.phone;
-                lblSenderName.Text = acc.fullname;
-                lblSenderAcc.Text = $"STK: {acc.idacc}  •  {acc.typeacc}";
-                lblBalance.Text = $"{acc.money:N0} VNĐ";
+                lblSenderSub.Text = $"{acc.fullname}  •  STK: {acc.idacc} ({acc.typeacc})";
+                lblBalance.Text = $"{acc.money:N0} VND";
                 if (string.IsNullOrWhiteSpace(txtDescription.Text))
                 {
                     txtDescription.Text = DefaultDescription;
@@ -142,7 +209,7 @@ namespace BankingClientApp.GUIs
             if (tc.islocked(senderId, out DateTime until))
             {
                 pnlLockWarning.Visibility = Visibility.Visible;
-                lblLockWarning.Text = $"Chức năng chuyển khoản đang bị tạm khóa do nhập sai OTP quá {TransferControl.MaxOtpAttempts} lần. Vui lòng thử lại sau {until:HH:mm:ss}.";
+                lblLockWarning.Text = $"⚠ Chức năng chuyển khoản đang bị tạm khóa do nhập sai OTP {TransferControl.MaxOtpAttempts} lần liên tiếp. Vui lòng thử lại sau {until:HH:mm:ss}.";
             }
             else
             {
@@ -158,7 +225,6 @@ namespace BankingClientApp.GUIs
                 cbBank.SelectedItem = b.bankname;
                 txtReceiver.Text = b.receiveraccount;
                 loadingBeneficiary = false;
-                ResetConfirm();
                 LookupReceiverAccount();
             }
         }
@@ -177,17 +243,15 @@ namespace BankingClientApp.GUIs
         {
             if (!IsLoaded) return;
             if (TransferControl.TryParseMoney(txtAmount.Text, out int val) && val > 0)
-                lblAmountWords.Text = $"{val:N0} VNĐ — {TransferControl.MoneyToVietnameseWords(val)}";
+                lblAmountWords.Text = $"{val:N0} VND — {TransferControl.MoneyToVietnameseWords(val)}";
             else
                 lblAmountWords.Text = "";
-            ResetConfirm();
         }
 
         private void txtDescription_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (!IsLoaded) return;
             lblDescCount.Text = $"{txtDescription.Text.Length}/150";
-            ResetConfirm();
         }
 
         private void Input_Changed(object sender, RoutedEventArgs e)
@@ -195,7 +259,6 @@ namespace BankingClientApp.GUIs
             if (!IsLoaded) return;
             if (!loadingBeneficiary && (sender == txtReceiver || sender == cbBank))
                 cbBeneficiary.SelectedItem = null;
-            ResetConfirm();
 
             if (sender == cbBank)
             {
@@ -215,10 +278,6 @@ namespace BankingClientApp.GUIs
             LookupReceiverAccount();
         }
 
-        /// <summary>
-        /// Tra cứu tự động tên chủ tài khoản theo Ngân hàng + Số tài khoản.
-        /// Đúng cả 2 -> hiện tên chủ tài khoản; sai 1 trong 2 -> hiện "Tài khoản không tồn tại".
-        /// </summary>
         private void LookupReceiverAccount()
         {
             if (pnlReceiverLookup == null) return;
@@ -227,17 +286,17 @@ namespace BankingClientApp.GUIs
 
             if (string.IsNullOrEmpty(acc))
             {
-                pnlReceiverLookup.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F8FAFC"));
-                pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E2E8F0"));
-                lblReceiverLookup.Foreground = (SolidColorBrush)FindResource("TextMutedBrush");
-                lblReceiverLookup.Text = "Chọn ngân hàng và nhập số tài khoản để tự động hiện tên chủ tài khoản.";
+                pnlReceiverLookup.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFFDF5"));
+                pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E5C58A"));
+                lblReceiverLookup.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#7A4306"));
+                lblReceiverLookup.Text = "Chọn ngân hàng và nhập số tài khoản để tự động tra cứu tên chủ tài khoản.";
                 return;
             }
 
             if (bank == TransferControl.InternalBank && acc == senderId)
             {
-                pnlReceiverLookup.Background = (SolidColorBrush)FindResource("WarningBgBrush");
-                pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FCD34D"));
+                pnlReceiverLookup.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FEF3C7"));
+                pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F59E0B"));
                 lblReceiverLookup.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#92400E"));
                 lblReceiverLookup.Text = "⚠ Không thể chuyển khoản cho chính tài khoản nguồn.";
                 return;
@@ -254,9 +313,9 @@ namespace BankingClientApp.GUIs
                 string? name = tc.checkreceiver(acc, bank);
                 if (name != null)
                 {
-                    pnlReceiverLookup.Background = (SolidColorBrush)FindResource("SuccessBgBrush");
-                    pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#86EFAC"));
-                    lblReceiverLookup.Foreground = (SolidColorBrush)FindResource("SuccessBrush");
+                    pnlReceiverLookup.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DCFCE7"));
+                    pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4ADE80"));
+                    lblReceiverLookup.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#15803D"));
                     lblReceiverLookup.Text = $"✔ Chủ tài khoản: {name}";
                 }
                 else
@@ -272,91 +331,90 @@ namespace BankingClientApp.GUIs
 
         private void ShowReceiverNotFound()
         {
-            pnlReceiverLookup.Background = (SolidColorBrush)FindResource("DangerBgBrush");
-            pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FCA5A5"));
-            lblReceiverLookup.Foreground = (SolidColorBrush)FindResource("DangerBrush");
+            pnlReceiverLookup.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FEE2E2"));
+            pnlReceiverLookup.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F87171"));
+            lblReceiverLookup.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DC2626"));
             lblReceiverLookup.Text = "✘ Tài khoản không tồn tại";
         }
 
-        private void ResetConfirm()
+        private void ResetToInput()
         {
-            if (pnlConfirm == null) return;
             otpTimer.Stop();
-            pnlConfirm.Visibility = Visibility.Collapsed;
-            pnlOtp.Visibility = Visibility.Collapsed;
-            pnlSuccess.Visibility = Visibility.Collapsed;
-            pnlRules.Visibility = Visibility.Visible;
+            pnlBeneficiarySuggest.Visibility = Visibility.Collapsed;
+            lblBeneficiarySavedStatus.Visibility = Visibility.Collapsed;
             btnCheck.IsEnabled = true;
-            SetInputEnabled(true);
             RefreshLockBanner();
+            SwitchView("input");
         }
 
-        private void SetInputEnabled(bool enabled)
-        {
-            cbBeneficiary.IsEnabled = cbBank.IsEnabled = txtReceiver.IsEnabled = enabled;
-            txtAmount.IsEnabled = txtDescription.IsEnabled = enabled;
-        }
-
+        // ============== Sequence Bước 1, 2, 3 & Khối alt 1 (4.1 / 4.2 / 4.3.1–4.3.3) ==============
         private void btnCheck_Click(object sender, RoutedEventArgs e)
         {
             RefreshLockBanner();
-            if (tc.islocked(senderId, out DateTime until))
-            {
-                MessageBox.Show($"Chức năng chuyển khoản đang tạm khóa do nhập sai OTP quá {TransferControl.MaxOtpAttempts} lần.\nVui lòng thử lại sau {until:HH:mm:ss}.",
-                    "Tạm khóa", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
             string bank = cbBank.SelectedItem as string ?? "";
-            int code = tc.checkformattransfer(senderId, txtReceiver.Text, bank, txtAmount.Text, txtDescription.Text, out int amount);
-            if (code != 0)
-            {
-                MessageBox.Show(TransferControl.formatmessage(code), "Thông tin chưa hợp lệ", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
 
             try
             {
-                string? name = tc.checkreceiver(txtReceiver.Text, bank);
-                if (name == null)
+                // [Sequence Bước 1 -> Bước 2] Khách hàng nhập thông tin (TK nhận, NH, số tiền, nội dung);
+                // Giao diện chuyển khoản truyền toàn bộ thông tin giao dịch sang Xử lý chuyển khoản để kiểm tra.
+                TransferCheckResult check = tc.checktransferinfo(
+                    senderId, txtReceiver.Text, bank, txtAmount.Text, txtDescription.Text, DefaultDescription);
+
+                switch (check.Status)
                 {
-                    ShowReceiverNotFound();
-                    MessageBox.Show("Tài khoản không tồn tại tại ngân hàng đã chọn. Vui lòng kiểm tra lại.",
-                        "Tài khoản không tồn tại", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    txtReceiver.Focus();
-                    return;
+                    case TransferCheckStatus.Locked:
+                        MessageBox.Show(check.Message, "Tạm khóa", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+
+                    // [Sequence 4.1.3] Nhánh alt [[ Người nhận không hợp lệ ]] -> Hiển thị thông báo lỗi và yêu cầu nhập lại
+                    case TransferCheckStatus.InvalidReceiver:
+                        ShowReceiverNotFound();
+                        MessageBox.Show(check.Message, "Người nhận không hợp lệ", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        txtReceiver.Focus();
+                        return;
+
+                    case TransferCheckStatus.InvalidFormat:
+                        MessageBox.Show(check.Message, "Thông tin chưa hợp lệ", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        if (check.FocusAmount) txtAmount.Focus();
+                        return;
+
+                    // [Sequence 4.2.3] Nhánh alt [[ Số dư không đủ ]] -> Hiển thị cảnh báo và yêu cầu sửa lại số tiền
+                    case TransferCheckStatus.InsufficientBalance:
+                        if (check.CurrentBalance >= 0)
+                        {
+                            senderBalance = check.CurrentBalance;
+                            lblBalance.Text = $"{senderBalance:N0} VND";
+                        }
+                        MessageBox.Show(check.Message, "Số dư không đủ", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        txtAmount.Focus();
+                        return;
                 }
 
-                int fee = tc.calculatefee(bank, amount);
-                if (!tc.checkbalance(senderId, amount, fee))
-                {
-                    MessageBox.Show($"Số dư không đủ. Sau giao dịch tài khoản phải còn tối thiểu {TransferControl.MinRemain:N0} VNĐ.\nVui lòng sửa lại số tiền.",
-                        "Số dư không đủ", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    txtAmount.Focus();
-                    return;
-                }
+                // [Sequence 4.3.3] Nhánh alt [[ Thông tin hợp lệ ]] -> Hiển thị tên người nhận cùng phí giao dịch
+                senderBalance = check.CurrentBalance;
+                lblBalance.Text = $"{senderBalance:N0} VND";
 
-                checkedReceiver = txtReceiver.Text.Trim();
-                checkedBank = bank;
-                checkedName = name;
-                checkedAmount = amount;
-                checkedFee = fee;
-                checkedDescription = string.IsNullOrWhiteSpace(txtDescription.Text) ? DefaultDescription : txtDescription.Text.Trim();
+                checkedReceiver = check.ReceiverAccount;
+                checkedBank = check.BankName;
+                checkedName = check.ReceiverName;
+                checkedAmount = check.Amount;
+                checkedFee = check.Fee;
+                checkedDescription = check.Description;
 
-                lblReceiverName.Text = name;
+                lblReceiverName.Text = checkedName;
                 lblReceiverAcc.Text = checkedReceiver;
-                lblReceiverBank.Text = bank;
-                lblConfirmAmount.Text = $"{amount:N0} VNĐ";
-                lblFee.Text = fee == 0 ? "Miễn phí (0 VNĐ)" : $"{fee:N0} VNĐ";
-                lblFee.Foreground = fee == 0
-                    ? (SolidColorBrush)FindResource("SuccessBrush")
-                    : (SolidColorBrush)FindResource("TextPrimaryBrush");
-                lblTotal.Text = $"{amount + fee:N0} VNĐ";
-                lblAfterBalance.Text = $"Số dư dự kiến sau giao dịch: {(long)senderBalance - amount - fee:N0} VNĐ";
+                lblReceiverBank.Text = checkedBank;
+                lblConfirmAmount.Text = $"{checkedAmount:N0} VND";
+                lblFee.Text = checkedFee == 0 ? "Miễn phí (0 VND)" : $"{checkedFee:N0} VND";
+                lblFee.Foreground = checkedFee == 0
+                    ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#15803D"))
+                    : new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E293B"));
+                lblConfirmDesc.Text = checkedDescription;
+                lblTotal.Text = $"{checkedAmount + checkedFee:N0} VND";
+                lblAfterBalance.Text = $"Số dư dự kiến sau giao dịch: {(long)senderBalance - checkedAmount - checkedFee:N0} VND";
 
-                pnlRules.Visibility = Visibility.Collapsed;
-                pnlConfirm.Visibility = Visibility.Visible;
                 btnConfirm.IsEnabled = true;
+                SwitchView("confirm");
             }
             catch (Exception ex)
             {
@@ -364,28 +422,40 @@ namespace BankingClientApp.GUIs
             }
         }
 
+        private void btnBackToInput_Click(object sender, RoutedEventArgs e) => ResetToInput();
+
+        // ============== Sequence Bước 4.3.4–4.3.7: Xác nhận giao dịch & Yêu cầu OTP ==============
         private void btnConfirm_Click(object sender, RoutedEventArgs e)
         {
-            SetInputEnabled(false);
-            btnCheck.IsEnabled = false;
-            btnConfirm.IsEnabled = false;
+            // [Sequence 4.3.4] Khách hàng kiểm tra và xác nhận giao dịch
             SendOtp();
         }
 
         private void SendOtp()
         {
-            string otp = tc.generateOTP();
+            // [Sequence 4.3.5 -> 4.3.6] Gửi yêu cầu xác nhận giao dịch sang Xử lý chuyển khoản -> Nhận yêu cầu xác thực OTP
+            OtpRequestResult req = tc.confirmtransfer(senderId);
+            if (!req.Success)
+            {
+                RefreshLockBanner();
+                MessageBox.Show(req.Message, "Tạm khóa", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ResetToInput();
+                return;
+            }
+
+            // [Sequence 4.3.7] Hiển thị màn hình nhập mã OTP cho Khách hàng
             string masked = senderPhone.Length >= 4 ? "******" + senderPhone.Substring(senderPhone.Length - 4) : senderPhone;
-            lblOtpInfo.Text = $"Mã OTP 6 chữ số đã gửi tới SĐT {masked} (hiệu lực {TransferControl.OtpLifetime.TotalMinutes:0} phút, tối đa {TransferControl.MaxOtpAttempts} lần nhập).";
+            int remainAttempts = tc.GetRemainingOtpAttempts(senderId);
+            lblOtpInfo.Text = $"Mã OTP 6 chữ số đã gửi tới SĐT {masked} (hiệu lực {TransferControl.OtpLifetime.TotalMinutes:0} phút, còn {remainAttempts}/{TransferControl.MaxOtpAttempts} lần nhập).";
             lblOtpError.Text = "";
             txtOtp.Text = "";
-            pnlOtp.Visibility = Visibility.Visible;
             btnVerifyOtp.IsEnabled = btnResendOtp.IsEnabled = true;
 
+            SwitchView("otp");
             UpdateOtpTimerDisplay();
             otpTimer.Start();
 
-            MessageBox.Show($"[SMS mô phỏng]\nMã OTP xác thực giao dịch chuyển khoản của bạn là:\n\n{otp}\n\nHiệu lực trong {TransferControl.OtpLifetime.TotalMinutes:0} phút.",
+            MessageBox.Show($"[SMS mô phỏng]\nMã OTP xác thực giao dịch chuyển khoản của bạn là:\n\n{req.OtpCode}\n\nHiệu lực trong {TransferControl.OtpLifetime.TotalMinutes:0} phút.",
                 "Tin nhắn OTP", MessageBoxButton.OK, MessageBoxImage.Information);
             txtOtp.Focus();
         }
@@ -396,7 +466,7 @@ namespace BankingClientApp.GUIs
             if (!tc.HasActiveOtp)
             {
                 otpTimer.Stop();
-                lblOtpError.Text = "Mã OTP đã hết hạn. Vui lòng bấm \"Gửi lại\".";
+                lblOtpError.Text = "Mã OTP đã hết hạn. Vui lòng bấm \"Gửi lại mã OTP\".";
             }
         }
 
@@ -406,18 +476,18 @@ namespace BankingClientApp.GUIs
             if (left <= TimeSpan.Zero)
             {
                 lblOtpTimer.Text = "Hết hạn";
-                lblOtpTimer.Foreground = (SolidColorBrush)FindResource("DangerBrush");
-                badgeOtpTimer.Background = (SolidColorBrush)FindResource("DangerBgBrush");
+                lblOtpTimer.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DC2626"));
+                badgeOtpTimer.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FEE2E2"));
             }
             else
             {
                 lblOtpTimer.Text = $"{(int)left.TotalMinutes:00}:{left.Seconds:00}";
                 bool low = left.TotalSeconds <= 30;
                 lblOtpTimer.Foreground = low
-                    ? (SolidColorBrush)FindResource("DangerBrush")
+                    ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DC2626"))
                     : new SolidColorBrush((Color)ColorConverter.ConvertFromString("#B45309"));
                 badgeOtpTimer.Background = low
-                    ? (SolidColorBrush)FindResource("DangerBgBrush")
+                    ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FEE2E2"))
                     : new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FEF3C7"));
             }
         }
@@ -429,78 +499,86 @@ namespace BankingClientApp.GUIs
             if (e.Key == Key.Enter) btnVerifyOtp_Click(sender, e);
         }
 
+        // ============== Sequence Bước 4.3.8–4.3.10.3.5.2: Kiểm tra OTP, Chuyển tiền & Gợi ý danh bạ ==============
         private void btnVerifyOtp_Click(object sender, RoutedEventArgs e)
         {
-            int result = tc.verifyOTP(senderId, txtOtp.Text);
-            switch (result)
+            // [Sequence 4.3.8 -> 4.3.9] Khách hàng nhập mã OTP -> Giao diện truyền mã OTP sang Xử lý chuyển khoản để kiểm tra
+            OtpVerifyResult otpResult = tc.verifyOTP(senderId, txtOtp.Text);
+            switch (otpResult.Code)
             {
+                // [Sequence 4.3.10.2.2] Nhánh alt [[ Sai OTP dưới 3 lần ]] -> Hiển thị báo lỗi và cho phép nhập lại
                 case 1:
-                    lblOtpError.Text = $"Mã OTP không đúng. Còn {tc.RemainingOtpAttempts} lần nhập.";
+                    lblOtpError.Text = otpResult.Message;
                     txtOtp.SelectAll();
                     txtOtp.Focus();
                     return;
+
+                // [Sequence 4.3.10.1.2] Nhánh alt [[ Sai OTP quá 3 lần ]] -> Hiển thị thông báo tạm khóa chức năng
                 case 2:
                     otpTimer.Stop();
-                    MessageBox.Show($"Bạn đã nhập sai OTP quá {TransferControl.MaxOtpAttempts} lần. Chức năng chuyển khoản bị tạm khóa {TransferControl.LockDuration.TotalMinutes:0} phút.",
-                        "Tạm khóa chức năng", MessageBoxButton.OK, MessageBoxImage.Error);
-                    ResetConfirm();
+                    MessageBox.Show(otpResult.Message, "Tạm khóa chức năng", MessageBoxButton.OK, MessageBoxImage.Error);
+                    ResetToInput();
                     return;
+
+                // Mã OTP đã hết hiệu lực
                 case 3:
                     otpTimer.Stop();
-                    lblOtpError.Text = "Mã OTP đã hết hạn. Vui lòng bấm \"Gửi lại\".";
+                    lblOtpError.Text = otpResult.Message;
                     return;
             }
 
+            // [Sequence 4.3.10.3] Nhánh alt [[ Mã OTP chính xác ]]
             otpTimer.Stop();
             btnVerifyOtp.IsEnabled = btnResendOtp.IsEnabled = false;
-            string idtrs;
+            TransferExecuteResult execResult;
             try
             {
-                idtrs = tc.executetransfer(senderId, checkedReceiver, checkedBank, checkedName, checkedAmount, checkedFee, checkedDescription);
+                // [Sequence 4.3.10.3.1 -> 4.3.10.3.3 & 4.3.10.3.5.1]
+                execResult = tc.executetransfer(
+                    senderId, checkedReceiver, checkedBank, checkedName, checkedAmount, checkedFee, checkedDescription);
             }
             catch (InvalidOperationException ex)
             {
                 MessageBox.Show(ex.Message, "Giao dịch thất bại", MessageBoxButton.OK, MessageBoxImage.Warning);
-                ResetConfirm();
+                ResetToInput();
                 LoadSender();
                 return;
             }
             catch (Exception ex)
             {
                 ShowDbError(ex);
-                ResetConfirm();
+                ResetToInput();
                 return;
             }
 
-            lastCompletedIdtrs = idtrs;
+            lastCompletedIdtrs = execResult.TransactionId;
             LoadSender();
             LoadHistory();
 
-            // Hiển thị thẻ Hoàn tất ngay trên giao diện kèm nút Xuất chứng từ, Thêm vào danh bạ và Chuyển tiếp
-            pnlConfirm.Visibility = Visibility.Collapsed;
-            pnlOtp.Visibility = Visibility.Collapsed;
-            pnlRules.Visibility = Visibility.Collapsed;
-
-            lblSuccessId.Text = idtrs;
-            lblSuccessReceiver.Text = $"{checkedName}\n{checkedReceiver} ({checkedBank})";
-            lblSuccessAmount.Text = $"{checkedAmount:N0} VNĐ";
-            lblSuccessFee.Text = checkedFee == 0 ? "Miễn phí (0 VNĐ)" : $"{checkedFee:N0} VNĐ";
+            // [Sequence 4.3.10.3.4] Hiển thị thông báo giao dịch thành công cho Khách hàng
+            lblSuccessId.Text = execResult.TransactionId;
+            lblSuccessReceiver.Text = $"{checkedName} ({checkedReceiver} - {checkedBank})";
+            lblSuccessAmount.Text = $"{checkedAmount:N0} VND";
+            lblSuccessFee.Text = checkedFee == 0 ? "Miễn phí (0 VND)" : $"{checkedFee:N0} VND";
             lblSuccessDesc.Text = checkedDescription;
-            lblSuccessTime.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            lblSuccessTime.Text = execResult.TransactionTime.ToString("dd/MM/yyyy HH:mm:ss");
 
-            try
+            // [Sequence 4.3.10.3.5.2] Khối opt [[ Gợi ý lưu danh bạ thụ hưởng ]]
+            if (execResult.SuggestSaveBeneficiary)
             {
-                bool exists = tc.checkbeneficiaryexists(senderId, checkedReceiver, checkedBank);
-                btnAddToBeneficiary.IsEnabled = !exists;
-                btnAddToBeneficiary.Content = exists ? "✔ Đã có trong danh bạ" : "+ Thêm vào danh bạ";
-            }
-            catch
-            {
+                lblBeneficiarySuggest.Text = execResult.BeneficiarySuggestionMessage;
                 btnAddToBeneficiary.IsEnabled = true;
-                btnAddToBeneficiary.Content = "+ Thêm vào danh bạ";
+                pnlBeneficiarySuggest.Visibility = Visibility.Visible;
+                lblBeneficiarySavedStatus.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                pnlBeneficiarySuggest.Visibility = Visibility.Collapsed;
+                lblBeneficiarySavedStatus.Text = "✔ Người nhận đã có trong danh bạ thụ hưởng.";
+                lblBeneficiarySavedStatus.Visibility = Visibility.Visible;
             }
 
-            pnlSuccess.Visibility = Visibility.Visible;
+            SwitchView("success");
         }
 
         private void btnSuccessReceipt_Click(object sender, RoutedEventArgs e)
@@ -509,23 +587,24 @@ namespace BankingClientApp.GUIs
                 ExportReceipt(lastCompletedIdtrs);
         }
 
+        // ============== Sequence Bước 4.3.10.3.5.3–4.3.10.3.5.8: Lưu danh bạ thụ hưởng ==============
         private void btnAddToBeneficiary_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                if (tc.checkbeneficiaryexists(senderId, checkedReceiver, checkedBank))
+                if (tc.savebeneficiary(senderId, checkedReceiver, checkedName, checkedBank, out string msg))
                 {
-                    btnAddToBeneficiary.IsEnabled = false;
-                    btnAddToBeneficiary.Content = "✔ Đã có trong danh bạ";
-                    return;
-                }
-                if (tc.savebeneficiary(senderId, checkedReceiver, checkedName, checkedBank))
-                {
-                    btnAddToBeneficiary.IsEnabled = false;
-                    btnAddToBeneficiary.Content = "✔ Đã lưu danh bạ";
+                    pnlBeneficiarySuggest.Visibility = Visibility.Collapsed;
+                    lblBeneficiarySavedStatus.Text = "✔ Đã lưu vào danh bạ thụ hưởng.";
+                    lblBeneficiarySavedStatus.Visibility = Visibility.Visible;
                     LoadBeneficiary();
-                    MessageBox.Show($"Đã thêm {checkedName} ({checkedReceiver} - {checkedBank}) vào danh bạ thụ hưởng.",
-                        "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(msg, "Lưu danh bạ thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    pnlBeneficiarySuggest.Visibility = Visibility.Collapsed;
+                    lblBeneficiarySavedStatus.Text = "✔ " + msg;
+                    lblBeneficiarySavedStatus.Visibility = Visibility.Visible;
                 }
             }
             catch (Exception ex)
@@ -534,6 +613,8 @@ namespace BankingClientApp.GUIs
             }
         }
 
+        private void btnDismissSuggest_Click(object sender, RoutedEventArgs e) => pnlBeneficiarySuggest.Visibility = Visibility.Collapsed;
+
         private void btnTransferNext_Click(object sender, RoutedEventArgs e)
         {
             lastCompletedIdtrs = "";
@@ -541,6 +622,7 @@ namespace BankingClientApp.GUIs
             LoadSender();
             LoadBeneficiary();
             LoadHistory();
+            SwitchView("input");
             txtReceiver.Focus();
         }
 
@@ -579,7 +661,7 @@ namespace BankingClientApp.GUIs
             if (dgHistory.SelectedItem is TransactionBank trs) ExportReceipt(trs.idtrs);
         }
 
-        // ---------- Tab 3: Tự thêm, sử dụng & xóa Danh bạ thụ hưởng ----------
+        // ---------- Danh bạ thụ hưởng ----------
         private void btnToggleAddBnf_Click(object sender, RoutedEventArgs e)
         {
             bool show = pnlAddBnfForm.Visibility != Visibility.Visible;
@@ -604,7 +686,7 @@ namespace BankingClientApp.GUIs
             txtNewBnfAcc.Text = "";
             txtNewBnfName.Text = "";
             lblNewBnfStatus.Text = "Chọn ngân hàng và nhập số tài khoản để tự động hiện tên chủ tài khoản.";
-            lblNewBnfStatus.Foreground = (SolidColorBrush)FindResource("TextMutedBrush");
+            lblNewBnfStatus.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#7A4306"));
         }
 
         private void NewBnfInput_Changed(object sender, RoutedEventArgs e)
@@ -636,21 +718,21 @@ namespace BankingClientApp.GUIs
             {
                 txtNewBnfName.Text = "";
                 lblNewBnfStatus.Text = "Chọn ngân hàng và nhập số tài khoản để tự động hiện tên chủ tài khoản.";
-                lblNewBnfStatus.Foreground = (SolidColorBrush)FindResource("TextMutedBrush");
+                lblNewBnfStatus.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#7A4306"));
                 return;
             }
             if (bank == TransferControl.InternalBank && acc == senderId)
             {
                 txtNewBnfName.Text = "";
                 lblNewBnfStatus.Text = "⚠ Không thể thêm chính tài khoản của bạn vào danh bạ thụ hưởng.";
-                lblNewBnfStatus.Foreground = (SolidColorBrush)FindResource("DangerBrush");
+                lblNewBnfStatus.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DC2626"));
                 return;
             }
             if (acc.Length < 6 || acc.Length > 20 || !acc.All(char.IsDigit) || string.IsNullOrWhiteSpace(bank))
             {
                 txtNewBnfName.Text = "";
                 lblNewBnfStatus.Text = "✘ Tài khoản không tồn tại";
-                lblNewBnfStatus.Foreground = (SolidColorBrush)FindResource("DangerBrush");
+                lblNewBnfStatus.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DC2626"));
                 return;
             }
             try
@@ -660,13 +742,13 @@ namespace BankingClientApp.GUIs
                 {
                     txtNewBnfName.Text = found;
                     lblNewBnfStatus.Text = $"✔ Chủ tài khoản: {found}";
-                    lblNewBnfStatus.Foreground = (SolidColorBrush)FindResource("SuccessBrush");
+                    lblNewBnfStatus.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#15803D"));
                 }
                 else
                 {
                     txtNewBnfName.Text = "";
                     lblNewBnfStatus.Text = "✘ Tài khoản không tồn tại";
-                    lblNewBnfStatus.Foreground = (SolidColorBrush)FindResource("DangerBrush");
+                    lblNewBnfStatus.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DC2626"));
                 }
             }
             catch (Exception ex)
@@ -704,7 +786,7 @@ namespace BankingClientApp.GUIs
                 if (found == null)
                 {
                     lblNewBnfStatus.Text = "✘ Tài khoản không tồn tại";
-                    lblNewBnfStatus.Foreground = (SolidColorBrush)FindResource("DangerBrush");
+                    lblNewBnfStatus.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DC2626"));
                     MessageBox.Show("Tài khoản không tồn tại tại ngân hàng đã chọn.", "Tài khoản không tồn tại", MessageBoxButton.OK, MessageBoxImage.Warning);
                     txtNewBnfAcc.Focus();
                     return;
@@ -734,13 +816,13 @@ namespace BankingClientApp.GUIs
 
         private void UseBeneficiary(BeneficiaryContact b)
         {
-            tabMain.SelectedIndex = 0;
             ClearForm();
             loadingBeneficiary = true;
             cbBank.SelectedItem = b.bankname;
             txtReceiver.Text = b.receiveraccount;
             cbBeneficiary.SelectedItem = b;
             loadingBeneficiary = false;
+            SwitchView("input");
             LookupReceiverAccount();
             txtAmount.Focus();
         }
@@ -750,7 +832,7 @@ namespace BankingClientApp.GUIs
             if (dgBeneficiaries.SelectedItem is BeneficiaryContact b)
                 UseBeneficiary(b);
             else
-                MessageBox.Show("Vui lòng chọn một người thụ hưởng trong danh sách.", "Chưa chọn liên hệ", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Vui lòng chọn một người thụ hưởng trong danh bạ.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void dgBeneficiaries_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -762,46 +844,58 @@ namespace BankingClientApp.GUIs
         {
             if (dgBeneficiaries.SelectedItem is not BeneficiaryContact b)
             {
-                MessageBox.Show("Vui lòng chọn liên hệ cần xóa.", "Chưa chọn liên hệ", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Vui lòng chọn người thụ hưởng cần xóa.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
-            if (MessageBox.Show($"Xóa {b.receivername} ({b.receiveraccount} - {b.bankname}) khỏi danh bạ thụ hưởng?",
-                    "Xác nhận xóa", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
-                return;
-
-            try
+            if (MessageBox.Show($"Xóa \"{b.receivername}\" ({b.receiveraccount} - {b.bankname}) khỏi danh bạ thụ hưởng?",
+                    "Xác nhận xóa", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
-                if (tc.deletebeneficiary(b.idbnf))
+                try
+                {
+                    tc.deletebeneficiary(b.idbnf);
                     LoadBeneficiary();
-            }
-            catch (Exception ex)
-            {
-                ShowDbError(ex);
+                }
+                catch (Exception ex)
+                {
+                    ShowDbError(ex);
+                }
             }
         }
 
         private void ClearForm()
         {
+            receiverLookupTimer.Stop();
             loadingBeneficiary = true;
             cbBeneficiary.SelectedItem = null;
+            cbBank.SelectedIndex = 0;
             txtReceiver.Text = "";
             txtAmount.Text = "";
-            txtDescription.Text = DefaultDescription;
             lblAmountWords.Text = "";
+            txtDescription.Text = DefaultDescription;
             lblDescCount.Text = $"{txtDescription.Text.Length}/150";
-            cbBank.SelectedIndex = 0;
             loadingBeneficiary = false;
-            ResetConfirm();
             LookupReceiverAccount();
+            ResetToInput();
         }
 
         private void btnReset_Click(object sender, RoutedEventArgs e) => ClearForm();
 
-        private void btnHome_Click(object sender, RoutedEventArgs e) => Close();
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (currentView is "confirm" or "otp")
+            {
+                ResetToInput();
+                return;
+            }
+            if (currentView is "history" or "beneficiary")
+            {
+                SwitchView("input");
+                return;
+            }
+            Close();
+        }
 
         private static void ShowDbError(Exception ex)
-        {
-            MessageBox.Show("Lỗi truy cập cơ sở dữ liệu:\n" + ex.Message, "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
+            => MessageBox.Show("Lỗi kết nối/thao tác cơ sở dữ liệu:\n" + ex.Message, "Lỗi CSDL", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 }

@@ -235,5 +235,7 @@ namespace BankingManagesandServicesApp.GUIs
                 MessageBox.Show("Lỗi truy cập cơ sở dữ liệu:\n" + ex.Message, "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void btnBackHome_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

@@ -33,7 +33,7 @@ namespace BankingManagesandServicesApp.GUIs
                 lblKpiOverdueSub.Text = $"Dư nợ quá hạn: {summary.OverdueRemainingDebt:N0} VNĐ";
 
                 lblKpiCards.Text = $"{summary.ActiveCardsCount} / {summary.TotalCardsCount} thẻ";
-                lblKpiCardsSub.Text = $"Tổng hạn mức hoạt động: {summary.TotalCurrentCardLimit:N0} VNĐ";
+                lblKpiCardsSub.Text = $"Tổng hạn mức: {summary.TotalCurrentCardLimit:N0} VNĐ";
 
                 dgPendingQuick.ItemsSource = summary.PendingProfiles;
                 dgOverdueQuick.ItemsSource = summary.OverdueDebts;
@@ -53,6 +53,8 @@ namespace BankingManagesandServicesApp.GUIs
         }
 
         private void btnRefresh_Click(object sender, RoutedEventArgs e) => LoadDashboard();
+
+        private void btnBackHome_Click(object sender, RoutedEventArgs e) => Close();
 
         private void btnCreditHistory_Click(object sender, RoutedEventArgs e) => OpenChild(new CreditHistorySearchGUI());
 

@@ -1,0 +1,393 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ==================== ATM / DỊCH VỤ NGÂN HÀNG GOLDEN-INDIGO PALETTE ==================== -->
+    <SolidColorBrush x:Key="AtmOuterBgBrush" Color="#1A2332"/>
+    <SolidColorBrush x:Key="AtmOuterBorderBrush" Color="#C87A19"/>
+    <SolidColorBrush x:Key="AtmCardBgBrush" Color="#FFFBF0"/>
+    <SolidColorBrush x:Key="AtmCardBorderBrush" Color="#D9861C"/>
+    <SolidColorBrush x:Key="AtmHeadingBrush" Color="#4A2506"/>
+    <SolidColorBrush x:Key="AtmUnderlineBrush" Color="#D98A1B"/>
+    <SolidColorBrush x:Key="AtmHintBrush" Color="#7A4306"/>
+    <SolidColorBrush x:Key="AtmNavyBrush" Color="#1B1E5C"/>
+    <SolidColorBrush x:Key="AtmNavyHoverBrush" Color="#282E82"/>
+    <SolidColorBrush x:Key="AtmNavyPressedBrush" Color="#141747"/>
+    <SolidColorBrush x:Key="AtmRedBrush" Color="#DC2626"/>
+    <SolidColorBrush x:Key="AtmRedHoverBrush" Color="#B91C1C"/>
+    <SolidColorBrush x:Key="AtmGoldBgBrush" Color="#FEF0C7"/>
+    <SolidColorBrush x:Key="AtmGoldHoverBrush" Color="#FDE293"/>
+    <SolidColorBrush x:Key="AtmTextDarkBrush" Color="#1E293B"/>
+    <SolidColorBrush x:Key="AtmTextSubBrush" Color="#64748B"/>
+    <SolidColorBrush x:Key="AtmSuccessBrush" Color="#15803D"/>
+    <SolidColorBrush x:Key="AtmDangerBrush" Color="#DC2626"/>
+
+    <LinearGradientBrush x:Key="AtmHeaderBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#181C5C" Offset="0.0"/>
+        <GradientStop Color="#23287B" Offset="0.55"/>
+        <GradientStop Color="#2D3494" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AtmBodyBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FFF8C9" Offset="0.0"/>
+        <GradientStop Color="#FDE078" Offset="0.48"/>
+        <GradientStop Color="#F6AD24" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="AtmSoftShadow" BlurRadius="12" ShadowDepth="3" Direction="270" Opacity="0.14" Color="#78350F"/>
+    <DropShadowEffect x:Key="AtmBtnShadow" BlurRadius="8" ShadowDepth="2" Direction="270" Opacity="0.16" Color="#1E1B4B"/>
+
+    <!-- ==================== ATM CONTAINERS & TYPOGRAPHY ==================== -->
+    <Style x:Key="AtmFrameBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AtmBodyBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AtmOuterBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Margin" Value="10"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <Style x:Key="AtmFormCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AtmCardBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AtmCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Padding" Value="22,18"/>
+        <Setter Property="Effect" Value="{StaticResource AtmSoftShadow}"/>
+    </Style>
+
+    <Style x:Key="AtmSectionTitleStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource AtmHeadingBrush}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="AtmCardHeaderStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14.5"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource AtmNavyBrush}"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+
+    <Style x:Key="AtmFieldLabelStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="#2D1E0E"/>
+        <Setter Property="Margin" Value="0,0,0,5"/>
+    </Style>
+
+    <Style x:Key="AtmFooterHintStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource AtmHintBrush}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ==================== ATM INTERACTIVE CARD BUTTON ==================== -->
+    <Style x:Key="AtmOptionButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AtmCardBgBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource AtmTextDarkBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AtmCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="Padding" Value="18,14"/>
+        <Setter Property="MinHeight" Value="64"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Effect" Value="{StaticResource AtmSoftShadow}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="CardBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="12"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="CardBorder" Property="Background" Value="#FFF4D2"/>
+                            <Setter TargetName="CardBorder" Property="BorderBrush" Value="#2563EB"/>
+                            <Setter TargetName="CardBorder" Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="CardBorder" Property="Background" Value="#FDE68A"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="CardBorder" Property="Opacity" Value="0.55"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Compact ATM Preset Amount Button (200k, 500k, 1M...) -->
+    <Style x:Key="AtmPresetButtonStyle" TargetType="Button" BasedOn="{StaticResource AtmOptionButtonStyle}">
+        <Setter Property="MinHeight" Value="44"/>
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="#1E293B"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ==================== ATM ACTION BUTTONS ==================== -->
+    <Style x:Key="AtmNavyButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AtmNavyBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="MinHeight" Value="42"/>
+        <Setter Property="Padding" Value="22,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Effect" Value="{StaticResource AtmBtnShadow}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource AtmNavyHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource AtmNavyPressedBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="#94A3B8"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AtmGoldButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AtmGoldBgBrush}"/>
+        <Setter Property="Foreground" Value="#5C2D06"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AtmCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="MinHeight" Value="40"/>
+        <Setter Property="Padding" Value="18,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource AtmGoldHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#FCD34D"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AtmRedButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AtmRedBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="MinWidth" Value="150"/>
+        <Setter Property="Height" Value="42"/>
+        <Setter Property="Padding" Value="24,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Effect" Value="{StaticResource AtmBtnShadow}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource AtmRedHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#991B1B"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AtmHeaderPillButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#24FFFFFF"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="14,4"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#42FFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#5CFFFFFF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AtmHeaderActivePillButtonStyle" TargetType="Button" BasedOn="{StaticResource AtmHeaderPillButtonStyle}">
+        <Setter Property="Background" Value="#FDE047"/>
+        <Setter Property="Foreground" Value="#1B1E5C"/>
+        <Setter Property="BorderBrush" Value="#FEF08A"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <!-- ==================== ATM INPUTS & DATAGRID ==================== -->
+    <Style x:Key="AtmTextBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="{StaticResource AtmTextDarkBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AtmCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="Padding" Value="11,6"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="0" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#1B1E5C"/>
+                            <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="#F3F4F6"/>
+                            <Setter Property="Foreground" Value="#64748B"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AtmComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="{StaticResource AtmTextDarkBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AtmCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="AtmDataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#1E2268"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="Padding" Value="12,10"/>
+        <Setter Property="BorderBrush" Value="#2F3585"/>
+        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AtmDataGridStyle" TargetType="DataGrid">
+        <Style.Resources>
+            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource AtmDataGridColumnHeaderStyle}"/>
+        </Style.Resources>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AtmCardBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#F3E8D0"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="RowHeight" Value="36"/>
+        <Setter Property="ColumnHeaderHeight" Value="38"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource AtmDataGridColumnHeaderStyle}"/>
+        <Setter Property="CellStyle">
+            <Setter.Value>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Padding" Value="10,4"/>
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#FEF3C7"/>
+                            <Setter Property="Foreground" Value="#1E293B"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
